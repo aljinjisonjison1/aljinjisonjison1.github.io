@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoachMe – NCERT maths for Grades 1 to 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF7F1;--grid:rgba(18,38,58,.07);--ink:#12263A;--mut:#4F6678;--card:#fff;--coral:#FF5A4E;--sun:#FFC933;--grass:#2FB36D;--sky:#3C8DFF;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1E2B;--grid:rgba(234,243,240,.06);--ink:#EAF3F0;--mut:#9DB3C2;--card:#182A3A;--on:#0F1E2B}}
+:root[data-theme="dark"]{--bg:#0F1E2B;--grid:rgba(234,243,240,.06);--ink:#EAF3F0;--mut:#9DB3C2;--card:#182A3A;--on:#0F1E2B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;min-height:100vh}
+h1,h2,h3,.logo{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.logo{font-size:2rem;font-weight:800;background:none;border:0;padding:0;color:var(--ink)}
+.logo b{color:var(--coral)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font-weight:800;font-size:.95rem;box-shadow:0 3px 0 var(--ink)}
+.pill i{font-style:normal;color:var(--coral)}
+.hero{padding:36px 0 20px}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800;max-width:11ch}
+.hero p{max-width:46ch;color:var(--mut);font-size:1.15rem;margin:16px 0 0}
+h2{font-size:1.7rem;font-weight:800;margin:28px 0 14px}
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.tile{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:14px 14px 12px;text-align:left;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.tile small{display:block;color:var(--mut);font-weight:700}
+.tile strong{display:block;font:800 2.6rem/1 "Baloo 2",sans-serif}
+.tile span{font-weight:800;font-size:.9rem;color:var(--mut)}
+.tile:nth-child(4n+1){border-radius:20px 20px 44px 20px}
+.tile:nth-child(4n+1) strong{color:var(--coral)}
+.tile:nth-child(4n+2) strong{color:var(--sky)}
+.tile:nth-child(4n+3) strong{color:var(--grass)}
+.tile:nth-child(4n) strong{color:#D99A00}
+.back{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:4px 14px;font-weight:800;box-shadow:0 3px 0 var(--ink);margin-top:10px}
+.path{display:flex;flex-direction:column;gap:16px;margin:20px 0 40px}
+.node{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 18px 12px 12px;box-shadow:0 5px 0 var(--ink);width:min(100%,430px);text-align:left}
+.node:nth-child(even){align-self:flex-end}
+.node:nth-child(3n+1) .dot{background:var(--sky)}
+.node:nth-child(3n+2) .dot{background:var(--coral)}
+.node:nth-child(3n) .dot{background:var(--grass)}
+.dot{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;color:#fff;font:800 1.4rem "Baloo 2",sans-serif}
+.node b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.2rem;line-height:1.15}
+.stars{letter-spacing:2px;color:var(--mut);font-size:1.05rem}
+.stars .on{color:#E8A900}
+.btn{background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 26px;font:800 1.15rem "Baloo 2",sans-serif;box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.g{background:var(--grass)}
+footer{padding:20px 0 40px;color:var(--mut);font-size:.9rem;max-width:62ch}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet .in{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px;min-height:100%}
+.top{display:flex;align-items:center;gap:14px}
+.x{background:none;border:0;font-size:1.8rem;font-weight:800;padding:0 6px}
+.bar{flex:1;height:16px;border:2px solid var(--ink);border-radius:99px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grass);transition:width .3s}
+.hearts{color:var(--coral);font-weight:800;font-size:1.2rem;letter-spacing:2px}
+.q{font:800 clamp(1.7rem,6vw,2.5rem)/1.2 "Baloo 2",sans-serif;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:28px 22px;box-shadow:0 5px 0 var(--ink);text-align:center;margin-top:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 8px;font:800 1.4rem "Baloo 2",sans-serif;box-shadow:0 4px 0 var(--ink)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.ok{background:var(--grass);color:#fff;opacity:1}
+.opt.no{background:var(--coral);color:#fff;opacity:1}
+.fb{margin-top:auto;border:2px solid var(--ink);border-radius:20px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card)}
+.fb.ok{background:#CFF2DE;color:#12263A}.fb.no{background:#FFD9D5;color:#12263A}
+.fb b{font:800 1.3rem "Baloo 2",sans-serif}
+.res{text-align:center;margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.res .big{font-size:3.4rem;letter-spacing:6px;color:#E8A900}
+.res .big .off{color:var(--mut);opacity:.4}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sess{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{display:flex;flex-direction:column;align-items:center;background:var(--sun);color:#12263A;border:2px solid var(--ink);border-radius:14px;padding:4px 8px;min-width:54px;font:800 1.1rem "Baloo 2",sans-serif;box-shadow:0 3px 0 var(--ink)}
+.chip:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.chip:disabled{background:var(--card);opacity:.6;cursor:not-allowed;box-shadow:none}
+.chip .stars{font-size:.7rem;letter-spacing:0;line-height:1;color:#7A5A00}
+.chip .stars .on{color:#B36B00}
+.tag{display:block;font:800 .85rem Nunito,sans-serif;color:var(--mut);margin-bottom:6px}
+.ans{display:flex;gap:10px}
+.ans input{flex:1;min-width:0;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:12px 16px;font:800 1.4rem "Baloo 2",sans-serif;box-shadow:0 4px 0 var(--ink)}
+.node{width:min(100%,480px)}
+.rule{background:var(--sun);color:#12263A;border:2px solid var(--ink);border-radius:16px;padding:12px 16px;font-weight:800;margin:10px 0}
+.ex{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:14px 18px;margin:12px 0;box-shadow:0 4px 0 var(--ink)}
+.ex .eq{font:800 1.4rem "Baloo 2",sans-serif;margin:4px 0}
+.ex ol,.lesson ol{margin:6px 0 0;padding-left:22px}
+.lesson p{margin:6px 0}
+.hearts{display:none}
+.lesson h3{margin:20px 0 4px;font-size:1.3rem}
+.fb{position:sticky;bottom:0}
+.tile,.node,.chip,.back,.btn,.pill,.ex,.rule,.ans input{box-shadow:none}
+.tile,.tile:nth-child(4n+1),.node,.ex,.rule,.wq{border-width:1px;border-radius:12px}
+.btn,.chip,.back,.ans input{border-width:1px;border-radius:10px}
+.btn{font-size:1rem;padding:8px 18px}
+.ans{flex-wrap:wrap}
+.ans input{font:700 1.1rem Nunito,sans-serif;padding:8px 12px;max-width:260px}
+.wq{background:var(--card);border:1px solid var(--ink);padding:14px 16px;margin:12px 0}
+.wq .wt{font-weight:800;font-size:1.15rem;margin:6px 0 10px}
+.wq .msg{min-height:1.4em;margin-top:8px}
+.okt{color:var(--grass);font-weight:800}.bad{color:var(--coral);font-weight:800}
+.lesson{max-width:680px;padding-bottom:40px}
+.teach{background:var(--card);border:1px solid var(--ink);border-radius:12px;padding:14px 16px;margin:14px 0}
+.th{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chat{max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.bt,.bs{padding:8px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap}
+.bt{border:1px solid var(--mut)}
+.bs{align-self:flex-end;background:var(--sun);color:#12263A}
+.sm{font-size:.9rem;color:var(--mut)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ans input#qi{flex:1;min-width:200px;max-width:none}
+#mic.on{background:var(--coral);color:#fff}
+.stage{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin-bottom:12px}
+.av{width:170px;flex:none;background:linear-gradient(#cfe9f7,#eaf6ff);border-radius:12px;border:1px solid var(--ink);overflow:hidden}
+.av svg{display:block;width:100%;height:auto}
+.board{flex:1;min-width:220px;min-height:190px;max-height:260px;overflow:auto;background:#1F4D3A;color:#F4F7F2;border:6px solid #8A5A2B;border-radius:8px;padding:12px 14px;font:700 1.1rem/1.5 "Baloo 2",Nunito,sans-serif}
+.board h4{margin:0 0 6px;font-size:.9rem;color:#BFE3CD;font-weight:700}
+.board span{opacity:0;transition:opacity .4s}.board span.on{opacity:1}.board span.cur{color:#FFE27A}
+.head,.arm{transform-box:view-box}
+.arm{transform-origin:150px 185px}.head{transform-origin:100px 170px}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+#mouth{transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes talk{0%,100%{transform:scaleY(.4)}20%{transform:scaleY(2.4)}40%{transform:scaleY(1)}60%{transform:scaleY(3)}80%{transform:scaleY(1.4)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(1.2deg)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}
+.av[data-s=talking] #mouth{animation:talk .45s infinite}
+.av[data-s=talking] .head{animation:bob 1.4s infinite}
+.av[data-s=talking] .arm{animation:wave 1.6s infinite}
+.av[data-s=thinking] .head{transform:rotate(-4deg)}
+.dots,.waves{opacity:0}
+.av[data-s=thinking] .dots,.av[data-s=listening] .waves{opacity:1}
+.dots circle,.waves path{animation:dot 1s infinite}
+.dots circle:nth-child(2){animation-delay:.2s}.dots circle:nth-child(3){animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){.av *{animation:none!important}}
+.av{position:relative;cursor:pointer;background:linear-gradient(#d8ecff,#f1f8ff)}
+.bub{position:absolute;left:6px;right:6px;bottom:6px;display:none;background:#fff;color:#12263A;border:1px solid #12263A;border-radius:10px;padding:4px 8px;font:800 .8rem/1.3 Nunito,sans-serif}
+.bot{animation:float 3s ease-in-out infinite}
+.bulb,.chest{animation:dot 1.6s infinite}
+.av[data-s=talking] .bulb{animation:dot .4s infinite}
+.mb{transform-box:fill-box;transform-origin:center;transform:scaleY(.7)}
+.av[data-s=talking] .mb{animation:eq .4s infinite}
+.mb:nth-child(2){animation-delay:.08s!important}.mb:nth-child(3){animation-delay:.16s!important}.mb:nth-child(4){animation-delay:.24s!important}.mb:nth-child(5){animation-delay:.32s!important}
+.av[data-s=happy] .eyes{animation:none;transform:scaleY(.35)}
+.av[data-s=happy] .bot{animation:jump .5s 3}
+.av[data-s=oops] .head{animation:shake .4s 2}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(2.2)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.teach{border-radius:16px;border-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+.av{background:radial-gradient(circle at 50% 38%,#2B4670,#0E182A 72%);border:1px solid rgba(255,255,255,.14);border-radius:16px}
+.board{background:#0F1B2D;color:#E8EEF8;border:1px solid rgba(255,255,255,.12);border-radius:16px;font:600 1.05rem/1.65 Nunito,system-ui,sans-serif}
+.board h4{color:#5CE1FF;letter-spacing:.06em;text-transform:uppercase;font:800 .72rem Nunito,sans-serif}
+.board span.cur{color:#fff;background:rgba(92,225,255,.2);border-radius:6px;padding:0 4px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes shadow{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.85)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+.bot{animation:float 4s ease-in-out infinite}
+.sh{transform-box:fill-box;transform-origin:center;animation:shadow 4s ease-in-out infinite}
+.av[data-s=thinking] .eyes rect,.av[data-s=thinking] .mb{fill:#FFD166}
+.av[data-s=listening] .eyes rect,.av[data-s=listening] .mb{fill:#7CFFB2}
+.av[data-s=oops] .eyes rect,.av[data-s=oops] .mb{fill:#FF7A7A}
+.av[data-s=happy] .eyes rect,.av[data-s=happy] .mb{fill:#B9FF8F}
+.bub{background:rgba(255,255,255,.96);border:0;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.subj{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.sb{background:var(--card);border:1px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:800}
+.sb.on{background:var(--ink);color:var(--bg)}
+.wq .opts{grid-template-columns:1fr}
+.wq .opt{font:700 1rem Nunito,sans-serif;padding:10px 12px;box-shadow:none;border-width:1px;border-radius:10px;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="logo" data-go="home" aria-label="CoachMe home">Coach<b>Me</b></button>
+    <div class="pills" id="pills"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Chapter lineup follows the NCERT mathematics textbooks, Grades 1 to 12. Questions are original practice problems made for CoachMe, not text from the books.</footer>
+</div>
+<div id="sheet" class="sheet" hidden></div>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[R(0,a.length-1)];
+function num(q,ans,suf=''){const s=new Set([ans]);for(const o of sh([1,-1,2,-2,3,-3,5,10,-10,4])){if(s.size>=4)break;s.add(ans+o)}return{q,n:ans,a:ans+suf,o:sh([...s]).map(v=>v+suf)}}
+function str(q,ans,pool){const p=[...new Set(pool.filter(x=>x!==ans))];return{q,a:ans,o:sh([ans,...sh(p).slice(0,3)])}}
+let D=0;const mx=g=>Math.floor((g<2?9:g<3?49:g<4?499:999)*(1+D*.5));
+const GEN={
+add:g=>{const m=mx(g);const a=R(2,m),b=R(2,m);return num(`${a} + ${b} = ?`,a+b)},
+sub:g=>{const m=mx(g);const a=R(Math.ceil(m/2),m),b=R(1,Math.floor(m/2));return num(`${a} − ${b} = ?`,a-b)},
+mul:g=>{const m=(g<3?5:g<4?9:12)+D*2;const a=R(2,m),b=R(2,m);return num(`${a} × ${b} = ?`,a*b)},
+div:g=>{const m=(g<5?9:12)+D*2;const b=R(2,m),c=R(2,m);return num(`${b*c} ÷ ${b} = ?`,c)},
+place:g=>{const n=R(100,999),d=String(n)[1];return num(`What is the tens digit of ${n}?`,+d)},
+shape:()=>{const[s,n]=pick([["triangle",3],["square",4],["rectangle",4],["pentagon",5],["hexagon",6]]);return num(`How many sides does a ${s} have?`,n)},
+meas:()=>{const n=R(2,9);return num(`${n} m = ? cm`,n*100)},
+perim:()=>{const l=R(3,15),w=R(2,l-1);return num(`A rectangle is ${l} cm by ${w} cm. What is its perimeter (cm)?`,2*(l+w))},
+area:()=>{const l=R(3,15),w=R(2,12);return num(`A rectangle is ${l} cm by ${w} cm. What is its area (cm²)?`,l*w)},
+angle:()=>{const k=R(0,2);if(k==0){const a=R(10,80);return num(`The complement of ${a}° is?`,90-a,'°')}
+ if(k==1){const a=R(20,160);return num(`The supplement of ${a}° is?`,180-a,'°')}
+ const a=R(30,80),b=R(30,80);return num(`Two angles of a triangle are ${a}° and ${b}°. The third angle is?`,180-a-b,'°')},
+frac:()=>{const d=R(4,12),a=R(1,3),b=R(1,3),s=a+b;return str(`${a}/${d} + ${b}/${d} = ?`,`${s}/${d}`,[`${s}/${2*d}`,`${a*b}/${d}`,`${s+1}/${d}`,`${s+2}/${d}`])},
+pct:()=>{const p=pick([5,10,20,25,50]),b=R(2,20)*20;return num(`What is ${p}% of ${b}?`,p*b/100)},
+ratio:()=>{const[x,y]=pick([[1,2],[2,3],[3,4],[1,3],[3,5],[2,5],[4,5],[1,4],[5,6],[3,2]]),k=R(2,9);return str(`Write ${x*k}:${y*k} in simplest form.`,`${x}:${y}`,[`${y}:${x}`,`${x+1}:${y}`,`${x}:${y+1}`,`${x*2}:${y}`])},
+int:()=>{const a=R(-15,-1),b=R(5,20);return R(0,1)?num(`(${a}) + ${b} = ?`,a+b):num(`${b} − (${-a}) = ?`,b+a)},
+exp:()=>{const b=R(2,9),m=R(2,9),n=R(2,9);return num(`${b}^${m} × ${b}^${n} = ${b}^?`,m+n)},
+sqrt:()=>{const k=R(2,15);return num(`√${k*k} = ?`,k)},
+cube:()=>{const k=R(2,9);return num(`∛${k**3} = ?`,k)},
+lin:()=>{const x=R(1,12),a=R(2,9),b=R(1,20);return num(`${a}x + ${b} = ${a*x+b}. Find x.`,x)},
+iden:()=>{const a=R(1,9),b=R(1,9);return num(`(x + ${a})(x + ${b}) = x² + ?x + ${a*b}. Find ?`,a+b)},
+quad:()=>{const p=R(1,9);let q=R(1,9);if(q==p)q++;return num(`x² − ${p+q}x + ${p*q} = 0. What is the larger root?`,Math.max(p,q))},
+ap:()=>{const a=R(1,9),d=R(2,7),n=R(5,12);return num(`AP: ${a}, ${a+d}, ${a+2*d}, … What is term number ${n}?`,a+(n-1)*d)},
+pyth:()=>{const[a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10]]);return num(`A right triangle has legs ${a} and ${b}. What is the hypotenuse?`,c)},
+trig:()=>{const[t,v]=pick([["sin 30°","1/2"],["cos 60°","1/2"],["sin 90°","1"],["cos 0°","1"],["tan 45°","1"],["sin 0°","0"],["cos 90°","0"],["cos 30°","√3/2"],["sin 60°","√3/2"],["tan 60°","√3"]]);return str(`${t} = ?`,v,["0","1/2","1","√3/2","√3"])},
+circle:()=>{const k=R(1,4);return num(`Area of a circle with radius ${7*k} cm (use π = 22/7), in cm²?`,154*k*k)},
+surf:()=>{const a=R(2,12);return num(`Total surface area of a cube with edge ${a} cm (cm²)?`,6*a*a)},
+prob:()=>{const r=R(1,6),b=R(1,6),t=r+b;return str(`A bag has ${r} red and ${b} blue balls. P(red) = ?`,`${r}/${t}`,[`${b}/${t}`,`${r}/${b}`,`1/${t}`,`${r+1}/${t}`])},
+mean:()=>{const m=R(20,40),a=[1,2,3,4].map(()=>R(m-4,m+4));a.push(5*m-a.reduce((x,y)=>x+y));return num(`Mean of ${sh(a).join(", ")} is?`,m)},
+coord:()=>{const a=R(-8,8),b=a+2*R(1,6);return num(`Midpoint of (${a}, 2) and (${b}, 6): what is its x‑coordinate?`,(a+b)/2)},
+lim:()=>{const a=R(1,9);return num(`lim x→${a} of (x² − ${a*a})/(x − ${a}) = ?`,2*a)},
+deriv:()=>{const a=R(1,6),n=R(2,5);return num(`d/dx of ${a}x^${n}, evaluated at x = 1?`,a*n)},
+integ:()=>{const a=R(1,5),k=R(1,4);return num(`∫ from 0 to ${k} of ${2*a}x dx = ?`,a*k*k)},
+det:()=>{const[a,b,c,d]=[0,0,0,0].map(()=>R(1,9));return num(`Determinant of [[${a}, ${b}], [${c}, ${d}]] = ?`,a*d-b*c)},
+perm:()=>{const n=R(4,7),r=R(2,3);let c=1;for(let i=0;i<r;i++)c=c*(n-i)/(i+1);return num(`${n}C${r} = ?`,c)}
+};
+const G=[
+[["Shapes and space","shape"],["Numbers 1 to 9","add"],["Addition","add"],["Subtraction","sub"]],
+[["Round and long shapes","shape"],["Counting in groups","mul"],["Addition","add"],["Subtraction","sub"]],
+[["Fun with numbers","place"],["Give and take","add"],["Taking away","sub"],["Tables","mul"],["Long and short","meas"]],
+[["Place value","place"],["Tables and shares","mul"],["Sharing equally","div"],["Fraction play","frac"],["Perimeter","perim"]],
+[["The fish tale","place"],["Shapes and angles","angle"],["How many squares?","area"],["Parts and wholes","frac"],["Equal groups","div"]],
+[["Knowing our numbers","place"],["Whole numbers","mul"],["Playing with numbers","div"],["Basic geometry","angle"],["Fractions","frac"],["Ratio and proportion","ratio"],["Integers","int"],["Perimeter and area","perim"],["Algebra","lin"]],
+[["Integers","int"],["Fractions and decimals","frac"],["Simple equations","lin"],["Triangles","angle"],["Area","area"],["Exponents and powers","exp"],["Comparing quantities","pct"]],
+[["Squares and square roots","sqrt"],["Cubes and cube roots","cube"],["Linear equations","lin"],["Algebraic identities","iden"],["Comparing quantities","pct"],["Mensuration","surf"],["Exponents and powers","exp"],["Data handling","mean"]],
+[["Number systems","sqrt"],["Polynomials","iden"],["Coordinate geometry","coord"],["Linear equations","lin"],["Triangles","angle"],["Circles","circle"],["Surface areas and volumes","surf"],["Statistics","mean"],["Probability","prob"]],
+[["Real numbers","sqrt"],["Polynomials","iden"],["Quadratic equations","quad"],["Arithmetic progressions","ap"],["Triangles","pyth"],["Coordinate geometry","coord"],["Trigonometry","trig"],["Areas related to circles","circle"],["Surface areas and volumes","surf"],["Statistics","mean"],["Probability","prob"]],
+[["Trigonometric functions","trig"],["Quadratic equations","quad"],["Sequences and series","ap"],["Permutations and combinations","perm"],["Straight lines","coord"],["Limits","lim"],["Derivatives","deriv"],["Statistics","mean"],["Probability","prob"]],
+[["Determinants","det"],["Inverse trigonometry","trig"],["Differentiability","deriv"],["Applications of derivatives","deriv"],["Integrals","integ"],["Probability","prob"]]
+];
+let S={xp:0,streak:0,last:"",stars:{}};
+try{const s=localStorage.getItem("coachme");if(s)S={...S,...JSON.parse(s)}}catch(e){}
+const save=()=>{try{localStorage.setItem("coachme",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const starStr=(n,m=3)=>Array.from({length:m},(_,i)=>`<span class="${i<n?'on':''}">★</span>`).join("");
+const gStars=g=>G[g-1].reduce((t,_,i)=>t+[0,1,2,3,4].reduce((u,s)=>u+(S.stars[g+"-"+i+"-"+s]>0?1:0),0),0);
+function pills(){$("pills").innerHTML=`<span class="pill"><i>⚡</i> ${S.xp} XP</span><span class="pill">Level ${Math.floor(S.xp/100)+1}</span><span class="pill"><i>🔥</i> ${S.streak} day${S.streak==1?"":"s"}</span>`}
+function home(){pills();
+$("app").innerHTML=`<section class="hero"><h1>Learn maths, one class at a time.</h1></section>
+<h2>Pick your grade</h2><div class="grades">${G.map((c,i)=>`<button class="tile" data-grade="${i+1}"><small>Grade</small><strong>${i+1}</strong><span>${gStars(i+1)}/${c.length*5} classes done</span></button>`).join("")}</div>`;window.scrollTo(0,0)}
+function grade(g){pills();
+$("app").innerHTML=`<button class="back" data-go="home">‹ All grades</button><h2 style="font-size:2.6rem;margin-top:14px">Grade ${g}</h2><p style="color:var(--mut);margin:0">${G[g-1].length} chapters. Pick any and play a 5‑question round.</p>
+<div class="path">${G[g-1].map((c,i)=>`<button class="node" data-g="${g}" data-i="${i}"><span class="dot">▶</span><span><b>${c[0]}</b><span class="stars">${starStr(S.stars[g+"-"+i]||0)}</span></span></button>`).join("")}</div>`;window.scrollTo(0,0)}
+let Q=null;
+function start(g,i){const[name,gen]=G[g-1][i];Q={g,i,name,n:0,ok:0,hearts:3,sel:null,qs:Array.from({length:5},()=>GEN[gen](g))};$("sheet").hidden=false;document.body.style.overflow="hidden";rq()}
+function close(){$("sheet").hidden=true;document.body.style.overflow="";grade(Q.g)}
+function rq(){const s=$("sheet");
+if(Q.hearts<=0||Q.n>=5)return res();
+const q=Q.qs[Q.n],sel=Q.sel,done=sel!==null,right=done&&q.o[sel]===q.a;
+s.innerHTML=`<div class="in"><div class="top"><button class="x" data-close aria-label="Quit round">×</button><div class="bar"><i style="width:${Q.n/5*100}%"></i></div><span class="hearts" aria-label="${Q.hearts} lives">${"♥".repeat(Q.hearts)}</span></div>
+<div class="q">${q.q}</div>
+<div class="opts">${q.o.map((o,i)=>`<button class="opt ${done?(o===q.a?"ok":i===sel?"no":""):""}" data-o="${i}" ${done?"disabled":""}>${o}</button>`).join("")}</div>
+${done?`<div class="fb ${right?"ok":"no"}"><b>${right?pick(["Nice one!","Spot on!","You got it!"]):"Not quite. Answer: "+q.a}</b><button class="btn ${right?"g":""}" data-next>Continue</button></div>`:""}</div>`}
+function pickOpt(i){if(Q.sel!==null)return;Q.sel=i;const q=Q.qs[Q.n];if(q.o[i]===q.a){Q.ok++;S.xp+=10}else Q.hearts--;save();pills();rq()}
+function next(){Q.n++;Q.sel=null;rq()}
+function res(){const st=Q.ok>=5?3:Q.ok>=4?2:Q.ok>=3?1:0,k=Q.g+"-"+Q.i,t=new Date().toDateString();
+if(Q.hearts>0&&st>0){S.xp+=5*st;S.stars[k]=Math.max(S.stars[k]||0,st)}
+if(S.last!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=t}
+save();pills();
+$("sheet").innerHTML=`<div class="in"><div class="res"><h2 style="font-size:2.4rem;margin:0">${st==3?"Perfect round!":st>0?"Chapter cleared!":"Out of lives"}</h2>
+<div class="big">${Array.from({length:3},(_,i)=>`<span class="${i<st?"":"off"}">★</span>`).join("")}</div>
+<p style="margin:0">${Q.name}: ${Q.ok} of 5 correct. ${st>0?"+"+(Q.ok*10+5*st)+" XP":"Try again to earn stars."}</p>
+<button class="btn g" data-again>Play again</button><button class="back" data-close>Back to chapters</button></div></div>`}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+if(d.go==="home"){$("sheet").hidden=true;document.body.style.overflow="";home()}
+else if(d.grade)grade(+d.grade);
+else if(d.se!==undefined)lesson(+d.gr,+d.ch,+d.se);
+else if(d.o!==undefined)pickOpt(+d.o);
+else if(d.next!==undefined)next();
+else if(d.close!==undefined)close();
+else if(d.again!==undefined)start(Q.g,Q.i,Q.s);
+else if(d.nexts!==undefined)lesson(Q.g,Q.i,Q.s+1);
+else if(d.begin!==undefined)start(L.g,L.i,L.s);
+else if(d.sub!==undefined)submit()});
+const NM=["Aarav","Diya","Kabir","Meera","Zayn","Fatima","Riya","Omar"],IT=["mangoes","pencils","stickers","marbles","books","cards"],SN=["Concept","Worked examples","Word problems","Mixed practice","Chapter test"];
+const KS=[["m","m","m","t","w"],["m","m","t","w","w"],["m","t","t","w","w"],["t","t","w","w","w"],["t","w","w","w","w"]];
+const W={
+add:g=>{const n=pick(NM),i=pick(IT),a=R(2,mx(g)),b=R(2,mx(g));return{q:`${n} has ${a} ${i}. A friend gives ${b} more. How many ${i} does ${n} have now?`,n:a+b}},
+sub:g=>{const n=pick(NM),i=pick(IT),m=mx(g),a=R(Math.ceil(m/2),m),b=R(1,Math.floor(m/2));return{q:`${n} had ${a} ${i} and gave away ${b}. How many are left?`,n:a-b}},
+mul:g=>{const m=(g<3?5:g<4?9:12)+D*2,a=R(2,m),b=R(2,m);return{q:`A box holds ${a} pencils. How many pencils are in ${b} boxes?`,n:a*b}},
+div:g=>{const m=(g<5?9:12)+D*2,b=R(2,m),c=R(2,m);return{q:`${pick(NM)} shares ${b*c} sweets equally among ${b} friends. How many sweets does each friend get?`,n:c}},
+perim:()=>{const l=R(5,30),w=R(3,l-1);return{q:`A garden is ${l} m long and ${w} m wide. How many metres of fence go all the way around it?`,n:2*(l+w)}},
+area:()=>{const l=R(4,20),w=R(3,15);return{q:`A floor is ${l} m by ${w} m. How many 1 m² tiles cover it?`,n:l*w}},
+pct:()=>{const p=pick([10,20,25,50]),b=R(2,20)*20;return{q:`A bag costs ₹${b}. The shop gives a ${p}% discount. How many rupees is the discount?`,n:p*b/100}},
+int:()=>{const a=R(3,15),b=R(a+2,a+14);return{q:`The temperature at night was ${a}°C. It fell by ${b}°C by morning. What was the morning temperature in °C?`,n:a-b}},
+lin:()=>{const x=R(2,12),a=R(2,9),b=R(1,20);return{q:`${pick(NM)} thinks of a number, multiplies it by ${a} and adds ${b}. The result is ${a*x+b}. What was the number?`,n:x}},
+sqrt:()=>{const k=R(2,15);return{q:`A square tile has area ${k*k} cm². How long is one side in cm?`,n:k}},
+cube:()=>{const k=R(2,9);return{q:`A cube-shaped box has volume ${k**3} cm³. How long is one edge in cm?`,n:k}},
+ap:()=>{const a=R(3,12),d=R(2,6),n=R(5,12);return{q:`A hall’s first row has ${a} seats and every next row has ${d} more. How many seats are in row ${n}?`,n:a+(n-1)*d}},
+pyth:()=>{const[a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]);return{q:`A ${c} m ladder leans on a wall and reaches ${b} m high. How far is its foot from the wall, in m?`,n:a}},
+circle:()=>{const k=R(1,4);return{q:`A round pond has radius ${7*k} m. Using π = 22/7, what is its area in m²?`,n:154*k*k}},
+surf:()=>{const a=R(2,12);return{q:`${pick(NM)} paints every face of a cube-shaped box with edge ${a} cm. How many cm² need paint?`,n:6*a*a}},
+mean:()=>{const m=R(20,40),a=[1,2,3,4].map(()=>R(m-4,m+4));a.push(5*m-a.reduce((x,y)=>x+y));return{q:`In 5 tests ${pick(NM)} scored ${a.join(", ")}. What is the average score?`,n:m}},
+perm:()=>{const n=R(4,7),r=R(2,3);let c=1;for(let i=0;i<r;i++)c=c*(n-i)/(i+1);return{q:`A teacher picks ${r} students from ${n} for a team. In how many ways can she choose them?`,n:c}},
+deriv:()=>{const a=R(1,6),n=R(2,5);return{q:`A toy car’s distance is ${a}t^${n} metres after t seconds. Its speed at t = 1 is the derivative at t = 1. Find it.`,n:a*n}},
+quad:()=>{const p=R(1,9);let q=R(1,9);if(q==p)q++;return{q:`Two numbers add up to ${p+q} and multiply to ${p*q}. What is the larger number?`,n:Math.max(p,q)}},
+angle:()=>{const a=R(30,80),b=R(30,80);return{q:`A triangular flag has two angles of ${a}° and ${b}°. How many degrees is the third angle?`,n:180-a-b}},
+frac:()=>{const d=R(4,12),a=R(1,3),b=R(1,3);return{q:`A pizza is cut into ${d} equal slices. ${pick(NM)} eats ${a} and a friend eats ${b}. What fraction was eaten? (write it like 3/8)`,k:`${a+b}/${d}`}},
+prob:()=>{const r=R(1,6),b=R(1,6);return{q:`A bag has ${r} red and ${b} blue marbles. ${pick(NM)} picks one without looking. What is the probability it is red? (write it like 2/5)`,k:`${r}/${r+b}`}}
+};
+W.place=W.add;
+const typed=x=>({q:x.q,a:x.a,k:x.n!==undefined?String(x.n):x.a,typed:true});
+function mk(key,g,kind){if(kind==="m")return GEN[key](g);if(kind==="w"&&W[key]){const w=W[key](g),k=w.k||String(w.n);return{q:w.q,a:k,k,typed:true,word:true}}return typed(GEN[key](g))}
+const eq=(v,k)=>{v=v.replace(/[\s°]/g,"").replace(/,/g,"");k=String(k);if(v===k)return true;if(v.includes("/")&&k.includes("/")){const[a,b]=v.split("/").map(Number),[c,d]=k.split("/").map(Number);return b>0&&a*d===b*c}return v!==""&&!v.includes("/")&&!k.includes("/")&&Math.abs(Number(v)-Number(k))<1e-9};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function grade(g){pills();
+$("app").innerHTML=`<button class="back" data-go="home">‹ All grades</button><h2 style="font-size:2.6rem;margin-top:14px">Grade ${g}</h2><p style="color:var(--mut);margin:0">${G[g-1].length} chapters, 5 classes each: learn the idea, follow worked examples, solve word problems, then practise. Take them in order or jump to any class.</p>
+<div class="path">${G[g-1].map((c,i)=>`<div class="node"><div><b>${c[0]}</b><div class="sess">${SN.map((n,s)=>{const lock=false,st=S.stars[g+"-"+i+"-"+s]||0;return`<button class="chip" title="${n}" aria-label="${n}${lock?", locked":""}" data-gr="${g}" data-ch="${i}" data-se="${s}" ${lock?"disabled":""}><span>${lock?"🔒":s+1}</span><i style="font-style:normal;font-size:.75rem;line-height:1">${st?"Done":"Open"}</i></button>`}).join("")}</div></div></div>`).join("")}</div>`;window.scrollTo(0,0)}
+function start(g,i,s){D=s;const key=G[g-1][i][1];Q={g,i,s,name:G[g-1][i][0],n:0,ok:0,hearts:3,sel:null,res:null,val:"",qs:KS[s].map(k=>mk(key,g,k))};$("sheet").hidden=false;document.body.style.overflow="hidden";rq()}
+function rq(){const s=$("sheet");if(Q.hearts<=0||Q.n>=5)return res();
+const q=Q.qs[Q.n],done=Q.res!==null;
+s.innerHTML=`<div class="in"><div class="top"><button class="x" data-close aria-label="Quit round">×</button><div class="bar"><i style="width:${Q.n/5*100}%"></i></div><span class="hearts" aria-label="${Q.hearts} lives">${"♥".repeat(Q.hearts)}</span></div>
+<div class="q">${q.word?`<small class="tag">Word problem</small>`:""}${q.q}</div>
+${q.typed?`<div class="ans"><input id="ans" type="text" autocomplete="off" autocapitalize="off" placeholder="Type your answer" aria-label="Your answer" value="${esc(Q.val)}" ${done?"disabled":""}>${done?"":`<button class="btn g" data-sub>Check</button>`}</div>`:`<div class="opts">${q.o.map((o,i)=>`<button class="opt ${done?(o===q.a?"ok":i===Q.sel?"no":""):""}" data-o="${i}" ${done?"disabled":""}>${o}</button>`).join("")}</div>`}
+${done?`<div class="fb ${Q.res?"ok":"no"}"><b>${Q.res?pick(["Nice one!","Spot on!","You got it!"]):"Not quite. Answer: "+q.a}</b><button class="btn ${Q.res?"g":""}" data-next>Continue</button></div>`:""}</div>`;
+if(q.typed&&!done)$("ans").focus()}
+function score(){if(Q.res){Q.ok++;S.xp+=10}else Q.hearts--;save();pills();rq()}
+function pickOpt(i){if(Q.res!==null)return;Q.sel=i;const q=Q.qs[Q.n];Q.res=q.o[i]===q.a;score()}
+function submit(){if(Q.res!==null)return;const v=($("ans").value||"").trim();if(!v)return;Q.val=v;Q.res=eq(v,Q.qs[Q.n].k);score()}
+function next(){Q.n++;Q.sel=null;Q.res=null;Q.val="";rq()}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ans")submit()});
+function res(){const st=Q.ok>=5?3:Q.ok>=4?2:Q.ok>=3?1:0,k=Q.g+"-"+Q.i+"-"+Q.s,t=new Date().toDateString();
+if(Q.hearts>0&&st>0){S.xp+=5*st;S.stars[k]=Math.max(S.stars[k]||0,st)}
+if(S.last!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=t}
+save();pills();
+$("sheet").innerHTML=`<div class="in"><div class="res"><h2 style="font-size:2.4rem;margin:0">${st==3?"Perfect round!":st>0?"Class cleared!":"Out of lives"}</h2>
+<div class="big">${Array.from({length:3},(_,i)=>`<span class="${i<st?"":"off"}">★</span>`).join("")}</div>
+<p style="margin:0">${Q.name}, class ${Q.s+1} (${SN[Q.s]}): ${Q.ok} of 5 correct. ${st>0?"+"+(Q.ok*10+5*st)+" XP":"Get 3 right to earn a star and unlock the next class."}</p>
+${st>0&&Q.s<4?`<button class="btn g" data-nexts>Next class</button>`:""}<button class="btn" data-again>Play again</button><button class="back" data-close>Back to chapters</button></div></div>`}
+const IDEA={
+add:["Adding combines two amounts into a total.","Add the tens, add the ones, then join them. Carry when a column passes 9."],
+sub:["Subtracting finds what is left, or the difference.","Subtract from the ones first; borrow 10 from the next column when needed."],
+mul:["Multiplying is repeated adding of equal groups.","a × b means b groups of a, and a × b = b × a."],
+div:["Dividing shares an amount into equal groups.","If b × c = a then a ÷ b = c. Check by multiplying back."],
+place:["A digit’s value depends on its place: ones, tens, hundreds.","In 365 the 6 stands for 6 tens, which is 60."],
+shape:["Shapes are named by their sides and corners.","Triangle 3 sides, square and rectangle 4, pentagon 5, hexagon 6."],
+meas:["We change units by multiplying or dividing.","1 m = 100 cm and 1 km = 1000 m."],
+perim:["Perimeter is the distance around a shape.","Rectangle: perimeter = 2 × (length + width)."],
+area:["Area is the space a shape covers, in square units.","Rectangle: area = length × width."],
+angle:["Angles are measured in degrees.","Complementary angles add to 90°, supplementary to 180°, and a triangle’s angles to 180°."],
+frac:["A fraction shows equal parts of a whole.","Same denominator: add the numerators and keep the denominator."],
+pct:["Percent means “per hundred”.","p% of b = p × b ÷ 100."],
+ratio:["A ratio compares two quantities.","Divide both parts by their common factor to simplify."],
+int:["Integers include negatives, zero and positives.","Adding a negative moves left on the number line; subtracting a negative moves right."],
+exp:["An exponent tells how many times the base is multiplied.","a^m × a^n = a^(m+n)."],
+sqrt:["A square root undoes squaring.","If k × k = n, then √n = k."],
+cube:["A cube root undoes cubing.","If k × k × k = n, then ∛n = k."],
+lin:["An equation is a balanced scale.","Do the same thing to both sides: remove the constant, then divide by the coefficient."],
+iden:["Identities expand brackets quickly.","(x + a)(x + b) = x² + (a + b)x + ab."],
+quad:["A quadratic equation has up to two roots.","x² − (p + q)x + pq = 0 has roots p and q."],
+ap:["An arithmetic progression adds the same difference each step.","nth term = a + (n − 1)d."],
+pyth:["In a right triangle the longest side is the hypotenuse.","a² + b² = c²."],
+trig:["Trig ratios link an angle to a ratio of sides.","sin 30° = cos 60° = 1/2, tan 45° = 1, sin 90° = 1, cos 0° = 1."],
+circle:["A circle’s area depends on its radius.","Area = π r², with π = 22/7."],
+surf:["Surface area adds up the area of every face.","Cube with edge a: surface area = 6a²."],
+prob:["Probability tells how likely something is.","P = favourable outcomes ÷ total outcomes."],
+mean:["The mean is the fair-share average.","Mean = sum of values ÷ number of values."],
+coord:["Every point has an x and a y coordinate.","Midpoint x = (x₁ + x₂) ÷ 2."],
+lim:["A limit is the value a function gets close to.","Factor and cancel: (x² − a²)/(x − a) = x + a, then put x = a."],
+deriv:["The derivative measures how fast something changes.","d/dx (a·x^n) = a·n·x^(n−1)."],
+integ:["Integration adds up tiny pieces. It reverses differentiation.","∫ x dx = x²/2, so the integral of 2a·x from 0 to k is a·k²."],
+det:["A determinant is one number from a square matrix.","For [[a, b], [c, d]] the determinant is ad − bc."],
+perm:["Combinations count selections where order does not matter.","nCr = n! ÷ (r! × (n − r)!)."]
+};
+const EX={
+add:()=>{const a=R(12,59),b=R(12,39),t=a-a%10+b-b%10,o=a%10+b%10;return{q:`${a} + ${b}`,s:[`Add the tens: ${a-a%10} + ${b-b%10} = ${t}`,`Add the ones: ${a%10} + ${b%10} = ${o}`,`Join them: ${t} + ${o} = ${a+b}`]}},
+mul:()=>{const a=R(3,9),b=R(3,9);return{q:`${a} × ${b}`,s:[`${a} × ${b} means ${b} groups of ${a}`,`${Array(b).fill(a).join(" + ")} = ${a*b}`]}},
+perim:()=>{const l=R(5,12),w=R(2,4);return{q:`A rectangle is ${l} cm by ${w} cm. Find its perimeter.`,s:[`Perimeter = 2 × (length + width)`,`= 2 × (${l} + ${w}) = 2 × ${l+w}`,`= ${2*(l+w)} cm`]}},
+pct:()=>{const p=pick([10,20,25,50]),b=R(2,10)*20;return{q:`${p}% of ${b}`,s:[`p% of b = p × b ÷ 100`,`= ${p} × ${b} ÷ 100 = ${p*b} ÷ 100`,`= ${p*b/100}`]}},
+lin:()=>{const x=R(2,9),a=R(2,6),b=R(1,9);return{q:`${a}x + ${b} = ${a*x+b}`,s:[`Subtract ${b} from both sides: ${a}x = ${a*x}`,`Divide both sides by ${a}: x = ${x}`]}},
+sqrt:()=>{const k=R(4,12);return{q:`√${k*k}`,s:[`Which number times itself is ${k*k}?`,`${k} × ${k} = ${k*k}`,`So √${k*k} = ${k}`]}},
+exp:()=>{const b=R(2,5),m=R(2,5),n=R(2,5);return{q:`${b}^${m} × ${b}^${n}`,s:[`Same base, so add the powers`,`${m} + ${n} = ${m+n}`,`Answer: ${b}^${m+n}`]}},
+iden:()=>{const a=R(1,6),b=R(1,6);return{q:`(x + ${a})(x + ${b})`,s:[`x² + (${a} + ${b})x + ${a} × ${b}`,`= x² + ${a+b}x + ${a*b}`]}},
+ap:()=>{const a=R(2,9),d=R(2,5),n=R(5,9);return{q:`Term number ${n} of ${a}, ${a+d}, ${a+2*d}, …`,s:[`Here a = ${a} and d = ${d}`,`nth term = a + (n − 1)d = ${a} + ${n-1} × ${d}`,`= ${a+(n-1)*d}`]}},
+pyth:()=>{const[a,b,c]=pick([[3,4,5],[5,12,13],[6,8,10]]);return{q:`Legs ${a} and ${b}. Find the hypotenuse.`,s:[`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}`,`c = √${c*c} = ${c}`]}},
+circle:()=>{const k=R(1,3);return{q:`Area of a circle with radius ${7*k} cm`,s:[`Area = π r² = 22/7 × ${7*k} × ${7*k}`,`= ${154*k*k} cm²`]}},
+mean:()=>{const a=[R(4,9),R(4,9),R(4,9),R(4,9)];while(a.reduce((x,y)=>x+y)%4)a[3]++;const s=a.reduce((x,y)=>x+y);return{q:`Mean of ${a.join(", ")}`,s:[`Sum = ${a.join(" + ")} = ${s}`,`Mean = ${s} ÷ 4 = ${s/4}`]}},
+deriv:()=>{const a=R(2,6),n=R(2,4);return{q:`d/dx of ${a}x^${n} at x = 1`,s:[`Bring the power down: ${a} × ${n} x^${n-1}`,`= ${a*n}x^${n-1}`,`At x = 1 this is ${a*n}`]}},
+angle:()=>{const a=R(20,70),b=R(30,80);return{q:`Two angles of a triangle are ${a}° and ${b}°. Find the third.`,s:[`Angles of a triangle add to 180°`,`${a} + ${b} = ${a+b}`,`180 − ${a+b} = ${180-a-b}°`]}}
+};
+let L={g:1,i:0,s:0};
+const exh=(t,e)=>`<div class="ex"><b>${t}</b><div class="eq">${e.q}</div><ol>${e.s.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;
+function exs(key,g,n){let h="";for(let k=0;k<n;k++){const e=EX[key]?EX[key]():(x=>({q:x.q,s:["Use the rule above.","Answer: "+x.a]}))(GEN[key](g));h+=exh("Worked example "+(k+1),e)}return h}
+function wex(key,g,rule){let e;if(W[key]){const w=W[key](g);e={q:w.q,s:["Find the numbers and what is asked.","Pick the rule: "+rule,"Answer: "+(w.k||w.n)]}}else{const x=GEN[key](g);e={q:x.q,s:["Find what is asked.","Pick the rule: "+rule,"Answer: "+x.a]}}return exh("Worked word problem",e)}
+function lesson(g,i,s){D=0;L={g,i,s};const[name,key]=G[g-1][i],[idea,rule]=IDEA[key]||["Practise this idea step by step.","Read the question, find what is asked, then solve."];let b;
+if(s==0)b=`<p>${idea}</p><div class="rule">${rule}</div>${exs(key,g,1)}`;
+else if(s==1)b=`<div class="rule">${rule}</div>${exs(key,g,2)}`;
+else if(s==2)b=`<p>A word problem hides a maths question inside a story.</p><ol><li>Read it twice.</li><li>Pick out the numbers and what is asked.</li><li>Choose the operation.</li><li>Solve, then check the answer makes sense.</li></ol>${wex(key,g,rule)}`;
+else b=`<p>Quick recap before you practise:</p><div class="rule">${rule}</div>${s==4?"<p>Chapter test: mostly typed answers and word problems.</p>":"<p>Mixed questions: choose, type and solve stories.</p>"}`;
+$("sheet").hidden=false;document.body.style.overflow="hidden";
+$("sheet").innerHTML=`<div class="in lesson"><div class="top"><button class="x" data-close aria-label="Close class">×</button><h2 style="font-size:1.8rem">Class ${s+1}: ${SN[s]}</h2></div><p style="color:var(--mut);margin:0;font-weight:800">${name}</p>${b}<button class="btn g" style="margin-top:auto" data-begin>Start class</button></div>`;$("sheet").scrollTop=0}
+function close(){$("sheet").hidden=true;document.body.style.overflow="";grade(L.g)}
+function pills(){$("pills").innerHTML=`<span class="pill">${G.reduce((t,_,i)=>t+gStars(i+1),0)} classes completed</span>`}
+function score(){if(Q.res)Q.ok++;rq()}
+function res(){const k=Q.g+"-"+Q.i+"-"+Q.s,ok=Q.ok>=3;if(ok)S.stars[k]=1;save();pills();
+$("sheet").innerHTML=`<div class="in"><div class="res"><h2 style="font-size:2.4rem;margin:0">${ok?"Class complete":"Keep practising"}</h2><p style="margin:0;font-size:1.3rem;font-weight:800">${Q.ok} of 5 correct</p><p style="margin:0">${Q.name}, class ${Q.s+1} (${SN[Q.s]}). ${ok?"":"Get at least 3 right to complete it. Review the lesson and try again."}</p>${ok&&Q.s<4?`<button class="btn g" data-nexts>Next class</button>`:""}<button class="btn ${ok&&Q.s<4?"":"g"}" data-again>Try again</button><button class="back" data-close>Back to chapters</button></div></div>`}
+Object.assign(EX,{
+sub:()=>{const a=R(41,92),b=R(12,29);return{q:`${a} − ${b}`,s:[`Take away the tens first: ${a} − ${b-b%10} = ${a-b+b%10}`,`Now take away the ones: ${a-b+b%10} − ${b%10} = ${a-b}`,`So ${a} − ${b} = ${a-b}`]}},
+div:()=>{const b=R(3,9),c=R(3,9);return{q:`${b*c} ÷ ${b}`,s:[`Ask: ${b} times what number gives ${b*c}?`,`${b} × ${c} = ${b*c}`,`So ${b*c} ÷ ${b} = ${c}`]}},
+place:()=>{const n=R(200,899),h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10;return{q:`What is the value of the tens digit in ${n}?`,s:[`${n} = ${h} hundreds + ${t} tens + ${o} ones`,`The tens digit is ${t}`,`Its value is ${t} × 10 = ${t*10}`]}},
+shape:()=>({q:`How many sides and corners does a hexagon have?`,s:[`The name helps: “hexa” means six`,`So a hexagon has 6 sides and 6 corners`]}),
+meas:()=>{const n=R(2,9);return{q:`Convert ${n} m to cm`,s:[`1 m is 100 cm`,`${n} metres means ${n} lots of 100 cm`,`${n} × 100 = ${n*100} cm`]}},
+area:()=>{const l=R(5,12),w=R(3,8);return{q:`A rectangle is ${l} cm long and ${w} cm wide. Find its area.`,s:[`Area counts the unit squares inside: ${w} rows of ${l} squares`,`Area = length × width = ${l} × ${w}`,`= ${l*w} cm²`]}},
+frac:()=>{const d=R(5,9),a=R(1,3),b=R(1,3);return{q:`${a}/${d} + ${b}/${d}`,s:[`Both fractions are cut into ${d} equal parts, so we just count parts`,`${a} + ${b} = ${a+b} parts`,`Answer: ${a+b}/${d}`]}},
+ratio:()=>{const k=R(2,6),[x,y]=pick([[2,3],[3,4],[1,3],[2,5]]);return{q:`Simplify ${x*k}:${y*k}`,s:[`Find a number that divides both parts: ${k}`,`${x*k} ÷ ${k} = ${x} and ${y*k} ÷ ${k} = ${y}`,`Answer: ${x}:${y}`]}},
+int:()=>{const a=R(3,9),b=R(a+1,a+8);return{q:`${a} − ${b}`,s:[`Start at ${a} on the number line`,`${a} steps left reach 0, and ${b-a} more steps go below zero`,`Answer: −${b-a}`]}},
+cube:()=>{const k=R(2,6);return{q:`∛${k**3}`,s:[`Which number multiplied by itself three times gives ${k**3}?`,`${k} × ${k} × ${k} = ${k**3}`,`So ∛${k**3} = ${k}`]}},
+quad:()=>{const p=R(1,6),q=p+R(1,4);return{q:`Solve x² − ${p+q}x + ${p*q} = 0`,s:[`Look for two numbers with sum ${p+q} and product ${p*q}`,`${p} + ${q} = ${p+q} and ${p} × ${q} = ${p*q}`,`So (x − ${p})(x − ${q}) = 0, giving x = ${p} or x = ${q}`]}},
+trig:()=>({q:`Find sin 30° + cos 60°`,s:[`From the table, sin 30° = 1/2`,`and cos 60° = 1/2`,`1/2 + 1/2 = 1`]}),
+surf:()=>{const a=R(2,6);return{q:`Surface area of a cube with edge ${a} cm`,s:[`A cube has 6 identical square faces`,`One face: ${a} × ${a} = ${a*a} cm²`,`Six faces: 6 × ${a*a} = ${6*a*a} cm²`]}},
+prob:()=>{const r=R(2,5),b=R(2,5);return{q:`A bag has ${r} red and ${b} blue balls. Find P(red).`,s:[`Favourable outcomes (red) = ${r}`,`Total outcomes = ${r} + ${b} = ${r+b}`,`P(red) = ${r}/${r+b}`]}},
+coord:()=>{const a=R(1,5),b=a+2*R(1,4);return{q:`Midpoint x of points with x = ${a} and x = ${b}`,s:[`The midpoint is the average of the two x values`,`(${a} + ${b}) ÷ 2 = ${a+b} ÷ 2`,`= ${(a+b)/2}`]}},
+lim:()=>{const a=R(2,6);return{q:`lim x→${a} of (x² − ${a*a})/(x − ${a})`,s:[`Putting x = ${a} gives 0/0, so factorise`,`x² − ${a*a} = (x − ${a})(x + ${a}), and (x − ${a}) cancels`,`Now put x = ${a}: ${a} + ${a} = ${2*a}`]}},
+integ:()=>{const a=R(1,4),k=R(2,4);return{q:`∫ from 0 to ${k} of ${2*a}x dx`,s:[`The integral of ${2*a}x is ${a}x² (reverse of differentiating)`,`Put in the limits: ${a}(${k})² − ${a}(0)²`,`= ${a*k*k}`]}},
+det:()=>{const a=R(2,6),b=R(1,4),c=R(1,4),d=R(2,6);return{q:`Determinant of [[${a}, ${b}], [${c}, ${d}]]`,s:[`Multiply the main diagonal: ${a} × ${d} = ${a*d}`,`Multiply the other diagonal: ${b} × ${c} = ${b*c}`,`Subtract: ${a*d} − ${b*c} = ${a*d-b*c}`]}},
+perm:()=>({q:`In how many ways can 2 students be chosen from 5?`,s:[`5C2 = (5 × 4) ÷ (2 × 1)`,`= 20 ÷ 2 = 10`,`Order does not matter, so dividing by 2 removes repeats`]})
+});
+const MIS={add:"Line up digits by place value and remember to carry.",sub:"Subtract the smaller number from the larger, not the other way round.",mul:"3 × 4 means 4 groups of 3. Do not add instead.",div:"Check: answer × divisor should give the number you started with.",place:"A digit’s value is digit × place, so a 6 in the tens place is 60, not 6.",shape:"Count sides by walking round the edge once from a marked start.",meas:"Bigger unit to smaller unit means multiply.",perim:"Perimeter is a length (cm). Area is square units (cm²). Do not mix them up.",area:"Area uses square units. Write cm², not cm.",angle:"Check the target first: 90° for complementary, 180° for supplementary and triangles.",frac:"Do not add the denominators. They stay the same.",pct:"Divide by 100 at the end. 25% means 25 out of 100.",ratio:"Divide both parts by the same number, not just one part.",int:"Subtracting a negative is the same as adding. Draw a number line if unsure.",exp:"Same base, multiplying: add the powers, do not multiply them.",sqrt:"√ asks which number times itself. It is not dividing by 2.",cube:"A cube root needs three equal factors, not two.",lin:"Whatever you do to one side, do to the other.",iden:"The middle term is the SUM of a and b. The last term is the PRODUCT.",quad:"Check by putting each root back in: both should give 0.",ap:"The nth term uses (n − 1) differences, not n.",pyth:"Square the legs, add, and take the square root last.",trig:"Learn the table: sin goes 0, 1/2, √2/2, √3/2, 1 as the angle goes 0° to 90°.",circle:"Square the radius. Do not double it.",surf:"Count every face. A cube has six, not four.",prob:"Favourable goes on top, and a probability is never more than 1.",mean:"Add all the values first, then divide by how many there are.",coord:"Add the two coordinates first, then divide by 2.",lim:"If you get 0/0, do not stop. Factorise and cancel first.",deriv:"Multiply by the power, then reduce the power by 1.",integ:"Raise the power by 1, divide by the new power, then use the limits.",det:"It is ad − bc, in that order.",perm:"Combinations ignore order, so divide by r! to remove repeats."};
+function exs2(key,n){let h="";for(let k=0;k<n;k++)h+=exh("Solved question "+(k+1),EX[key]?EX[key]():(x=>({q:x.q,s:["Answer: "+x.a]}))(GEN[key](1)));return h}
+function wex2(key,g,rule,n){let h="";for(let k=0;k<n;k++){let w;if(W[key]){const o=W[key](g);w={q:o.q,a:o.k||o.n}}else{const x=GEN[key](g);w={q:x.q,a:x.a}}h+=exh("Solved word problem "+(k+1),{q:w.q,s:["Read the story and underline the numbers.","Ask: what are we trying to find?","Match it to the idea: "+rule,"Work it out. The answer is "+w.a+".","Check: does "+w.a+" make sense in the story?"]})}return h}
+function lesson(g,i,s){D=0;L={g,i,s};const[name,key]=G[g-1][i],[idea,rule]=IDEA[key]||["Practise this idea step by step.","Read the question, find what is asked, then solve."],mis=MIS[key]||"Read the question twice and check your answer.",sec=(t,h)=>`<h3>${t}</h3>${h}`,R_=`<div class="rule">${rule}</div>`,wo=sec("Watch out",`<p>${mis}</p>`);let b;
+if(s==0)b=sec("Today’s idea",`<p>${idea}</p>`)+sec("The rule",R_)+sec("Let’s solve one together",exs2(key,1))+wo;
+else if(s==1)b=sec("Quick recap",R_)+sec("Three solved questions",`<p>Read each solution slowly. Cover the steps and try it yourself first.</p>${exs2(key,3)}`)+wo;
+else if(s==2)b=sec("Turning a story into maths",`<ol><li>Read it twice.</li><li>Pick out the numbers and what is asked.</li><li>Choose the idea that fits.</li><li>Solve, then check it makes sense.</li></ol>`)+sec("Two solved word problems",wex2(key,g,rule,2));
+else if(s==3)b=sec("Recap",R_)+sec("Two more solved questions",exs2(key,2))+wo+sec("Your turn","<p>Five mixed questions: choose, type and solve stories. If you get one wrong, we will show how to solve it.</p>");
+else b=sec("Before the test",R_)+wo+sec("Chapter test","<p>Five questions, mostly typed answers and word problems. You need 3 right to complete the chapter.</p>");
+$("sheet").hidden=false;document.body.style.overflow="hidden";
+$("sheet").innerHTML=`<div class="in lesson"><div class="top"><button class="x" data-close aria-label="Close class">×</button><h2 style="font-size:1.8rem">Class ${s+1}: ${SN[s]}</h2></div><p style="color:var(--mut);margin:0;font-weight:800">${name}</p>${b}<button class="btn g" style="margin-top:20px" data-begin>Start practice</button></div>`;$("sheet").scrollTop=0}
+function rq(){const s=$("sheet");if(Q.n>=5)return res();
+const q=Q.qs[Q.n],done=Q.res!==null,key=G[Q.g-1][Q.i][1],rule=(IDEA[key]||["","Read the question, find what is asked, then solve."])[1];
+s.innerHTML=`<div class="in lesson"><div class="top"><button class="x" data-close aria-label="Close">×</button><div class="bar"><i style="width:${Q.n/5*100}%"></i></div><b>${Q.n+1}/5</b></div>
+<div class="q">${q.word?`<small class="tag">Word problem</small>`:""}${q.q}</div>
+${q.typed?`<div class="ans"><input id="ans" type="text" autocomplete="off" autocapitalize="off" placeholder="Type your answer" aria-label="Your answer" value="${esc(Q.val)}" ${done?"disabled":""}>${done?"":`<button class="btn g" data-sub>Check</button>`}</div>`:`<div class="opts">${q.o.map((o,i)=>`<button class="opt ${done?(o===q.a?"ok":i===Q.sel?"no":""):""}" data-o="${i}" ${done?"disabled":""}>${o}</button>`).join("")}</div>`}
+${done&&!Q.res?`<h3>Here is how to solve this kind of question</h3><div class="rule">${rule}</div>${exh("Solved example",EX[key]?EX[key]():{q:q.q,s:["Answer: "+q.a]})}<p>${MIS[key]||""}</p>`:""}
+${done?`<div class="fb ${Q.res?"ok":"no"}"><b>${Q.res?pick(["Nice one!","Spot on!","You got it!"]):"Not quite. Answer: "+q.a}</b><button class="btn ${Q.res?"g":""}" data-next>Continue</button></div>`:""}</div>`;
+if(q.typed&&!done)$("ans").focus()}
+let P=null;
+EX.perm=()=>({q:`In how many ways can 2 students be chosen from 5?`,s:[`Order does not matter, so we divide by 2 to remove repeats`,`5C2 = (5 × 4) ÷ (2 × 1)`,`= 20 ÷ 2 = 10`]});
+const NUMRE=/-?\d+:\d+|-?\d+(?:\.\d+)?(?:\/\d+)?/g;
+function mkQ(key,g,kind,rule){if(kind==="w"&&W[key]){const o=W[key](g),a=String(o.k||o.n);return{q:o.q,keys:[a],a,word:1,s:["Read the story and underline the numbers.","Ask: what are we trying to find?","Match it to the idea: "+rule,"Work it out. The answer is "+a+"."]}}
+let e,fb=0;if(EX[key])e=EX[key]();else{const x=GEN[key](g);e={q:x.q,s:["Answer: "+x.a],a:x.a};fb=1}
+const l=e.s[e.s.length-1].replace(/−/g,"-"),or=l.includes(" or "),t=or?l.split("giving").pop():l.split(/=|Answer:/).pop(),k=t.match(NUMRE)||[];
+return{q:e.q,s:e.s,keys:fb?[String(e.a)]:or?k:k.slice(-1)}}
+function wq(n){const q=P.qs[n];return`<div class="wq" id="w${n}"><b>Question ${n+1}</b>${q.word?` <small class="tag" style="display:inline">word problem</small>`:""}<p class="wt">${q.q}</p><div class="ans"><input data-n="${n}" value="${esc(q.val||"")}" placeholder="Your answer" aria-label="Answer to question ${n+1}" autocomplete="off"><button class="btn g" data-chk="${n}">Check</button><button class="back" style="margin:0" data-sol="${n}">${q.show?"Hide solution":"Solution"}</button></div><div class="msg">${q.res===true?`<span class="okt">Correct.</span>`:q.res===false?`<span class="bad">Not yet. Try again, or open the solution to see the steps.</span>`:""}</div>${q.show?`<div class="ex"><b>Solution</b><ol>${q.s.map(x=>`<li>${x}</li>`).join("")}</ol></div>`:""}</div>`}
+function sum(){const c=P.qs.filter(q=>q.res===true).length,ok=c>=3;if(ok){S.stars[P.g+"-"+P.i+"-"+P.s]=1;save();pills()}
+$("sum").innerHTML=`<b>${c} of 5 correct.</b> ${ok?"Class complete.":"Get 3 right to complete this class."} ${ok&&P.s<4?`<button class="btn g" style="margin-left:8px" data-gr="${P.g}" data-ch="${P.i}" data-se="${P.s+1}">Next class</button>`:""}`}
+function paint(n){$("w"+n).outerHTML=wq(n);sum();const el=document.querySelector(`input[data-n="${n}"]`);if(el&&P.qs[n].res!==true)el.focus()}
+function chk(n){const q=P.qs[n],v=(q.val||"").trim().replace(/−/g,"-");if(!v)return;q.res=q.keys.some(k=>eq(v,k));paint(n)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!P)return;const d=b.dataset;if(d.chk!==undefined)chk(+d.chk);else if(d.sol!==undefined){const n=+d.sol;P.qs[n].show=!P.qs[n].show;paint(n)}});
+document.addEventListener("input",e=>{const n=e.target.dataset&&e.target.dataset.n;if(n!==undefined&&P)P.qs[+n].val=e.target.value});
+document.addEventListener("keydown",e=>{const n=e.target.dataset&&e.target.dataset.n;if(e.key==="Enter"&&n!==undefined&&P)chk(+n)});
+function lesson(g,i,s){D=0;const[name,key]=G[g-1][i],[idea,rule]=IDEA[key]||["Practise this idea step by step.","Read the question, find what is asked, then solve."],mis=MIS[key]||"Read the question twice and check your answer.",sec=(t,h)=>`<h3>${t}</h3>${h}`,R_=`<div class="rule">${rule}</div>`,wo=sec("Watch out",`<p>${mis}</p>`);let b;
+if(s==0)b=sec("Today’s idea",`<p>${idea}</p>`)+sec("The rule",R_)+sec("Let’s solve one together",exs2(key,1))+wo;
+else if(s==1)b=sec("Quick recap",R_)+sec("Three solved questions",`<p>Read each solution slowly. Cover the steps and try it yourself first.</p>${exs2(key,3)}`)+wo;
+else if(s==2)b=sec("Turning a story into maths",`<ol><li>Read it twice.</li><li>Pick out the numbers and what is asked.</li><li>Choose the idea that fits.</li><li>Solve, then check it makes sense.</li></ol>`)+sec("Two solved word problems",wex2(key,g,rule,2));
+else if(s==3)b=sec("Recap",R_)+sec("Two more solved questions",exs2(key,2))+wo;
+else b=sec("Before the test",R_)+wo;
+const kinds=[["e","e","e","e","e"],["e","e","e","e","e"],["w","w","w","w","w"],["e","e","e","w","w"],["e","e","w","w","w"]][s];
+P={g,i,s,qs:kinds.map(k=>mkQ(key,g,k,rule))};
+$("sheet").hidden=true;document.body.style.overflow="";
+$("app").innerHTML=`<button class="back" data-grade="${g}">‹ Back to chapters</button><h2 style="margin-top:12px">Class ${s+1}: ${SN[s]}</h2><p style="color:var(--mut);margin:0;font-weight:800">Grade ${g}: ${name}</p><div class="lesson">${teacherCard()}${b}<h3>Now you try</h3><p>Work each question on paper, type your answer and press Check. Open the solution any time to see how it is solved.</p><div id="ws">${P.qs.map((_,n)=>wq(n)).join("")}</div><div id="sum" class="rule"></div></div>`;sum();window.scrollTo(0,0)}
+let T=[],busy=false,SAMPLE=null,DICT=null,micOn=false,REC=null,pre="",wasOn=false,NAME="";
+try{NAME=localStorage.getItem("coachme_name")||""}catch(e){}
+const tmsg=m=>{const e=$("tmsg");if(e)e.textContent=m||""};
+if(window.claude&&claude.use){claude.use("sample").then(x=>{SAMPLE=x}).catch(()=>{});claude.use("dictation").then(d=>{DICT=d;if(!d)return;d.onPartial(({text})=>{const q=$("qi");if(q)q.value=(pre+" "+text).trim()});d.onFinal(({text})=>{pre=(pre+" "+text).trim();const q=$("qi");if(q)q.value=pre});d.onState(({state})=>{micOn=state==="listening";if(micOn)wasOn=true;setMic();if(state==="idle"&&wasOn){wasOn=false;const q=$("qi");if(q&&q.value.trim())ask()}})}).catch(()=>{})}
+const spk=t=>t.replace(/[*#`_>]/g,"").replace(/×/g," times ").replace(/÷/g," divided by ").replace(/[−–]/g," minus ").replace(/\+/g," plus ").replace(/=/g," equals ").replace(/²/g," squared").replace(/³/g," cubed").replace(/√/g," square root of ").replace(/π/g," pi ").replace(/°/g," degrees").replace(/\^/g," to the power ");
+function say(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const vs=speechSynthesis.getVoices(),v=vs.find(x=>x.lang==="en-IN")||vs.find(x=>x.lang.startsWith("en"));(spk(t).match(/[^.!?\n]+[.!?]*/g)||[]).forEach(p=>{if(!p.trim())return;const u=new SpeechSynthesisUtterance(p.trim());if(v)u.voice=v;u.lang=v?v.lang:"en-IN";u.rate=.95;speechSynthesis.speak(u)})}
+function renderChat(live){const c=$("chat");if(!c)return;c.textContent="";const add=(cl,tx)=>{const d=document.createElement("div");d.className=cl;d.textContent=tx;c.appendChild(d)};
+if(!T.length&&live===undefined)add("bt",`Hi${NAME?" "+NAME:""}! Beep boop! I’m Coachy, your robot teacher for ${G[P.g-1][P.i][0]}. Press “Explain this class” and I’ll teach it, or ask me anything about it. You can type, or tap Speak and talk to me.`);
+T.forEach(m=>add(m.role==="user"?"bs":"bt",m.content));if(live!==undefined)add("bt",live||"Thinking…");c.scrollTop=c.scrollHeight}
+async function reply(){if(busy)return;if(!SAMPLE){tmsg("The AI teacher isn’t available in this view. Open CoachMe from its claude.ai link while signed in.");return}
+busy=true;tmsg("");const[name,key]=G[P.g-1][P.i],[idea,rule]=IDEA[key]||["",""],wrong=P.qs.filter(q=>q.res===false).map(q=>q.q).slice(0,3).join(" | ");
+const ctx=`You are Coachy, CoachMe’s friendly, playful robot ${SUBJ==='a'?'AI':'maths'} teacher (add a little robot fun, like an occasional “beep boop” or a tiny joke, but keep every explanation clear) for ${NAME||"a student"}, who is in Grade ${P.g} (NCERT, India). Chapter: ${name}. Class ${P.s+1}: ${SN[P.s]}. Key idea: ${idea} Rule: ${rule}\nTeach like a good teacher speaking aloud: plain words suited to Grade ${P.g}, short sentences, one small idea at a time, a real-life example, then a worked example with every step explained and why, and end with one quick question for the student to try. Do not use markdown, bullet symbols, tables or headings, and say maths in words where you can (for example 3 times 4) so it can be read aloud. Keep answers under 200 words unless the student asks for more detail. If the student seems confused, explain in a different way. If a question is not about maths, kindly bring them back to the topic. Use the student’s name sometimes. ${langRule()}${wrong?` In practice they got these wrong, so help with them if relevant: ${wrong}.`:""}`;
+const msgs=[];T.forEach(m=>{const l=msgs[msgs.length-1];if(l&&l.role===m.role)l.content+="\n"+m.content;else msgs.push({role:m.role,content:m.content})});
+const input=[{role:"user",content:ctx+"\n\nBelow is the conversation. Reply as the teacher to the student’s last message."},{role:"assistant",content:"Understood. I will reply as the teacher."},...msgs];
+renderChat("");let out="";
+try{const r=await SAMPLE(input,{cache:false,onText:({text})=>{out=text;renderChat(text)}});out=r.text||out;T.push({role:"assistant",content:out});renderChat();const v=$("vo");if(v&&v.checked)say(out);else boardShow(out,true)}
+catch(e){renderChat();const c=e&&e.code;tmsg(c==="rate_limited"?"The teacher needs a moment. Try again shortly.":c==="not_granted"?"Permission was declined, so the teacher can’t answer.":"Sorry, the teacher couldn’t answer. Please try again.")}
+busy=false}
+function ask(){const q=$("qi"),t=q&&q.value.trim();if(!t||busy)return;if("speechSynthesis"in window)speechSynthesis.cancel();q.value="";pre="";T.push({role:"user",content:t});renderChat();reply()}
+function setMic(){const b=$("mic");if(b){b.textContent=micOn?"Stop listening":"Speak";b.classList.toggle("on",micOn)}}
+function mic(){if("speechSynthesis"in window)speechSynthesis.cancel();
+if(micOn){DICT?DICT.stop():REC&&REC.stop();return}
+if(DICT){pre="";DICT.start().catch(e=>tmsg(String(e&&(e.code||e.message)).includes("not_granted")?"Microphone permission was declined. You can type your question instead.":"Could not start the microphone. You can type instead."));return}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){tmsg("Voice input isn’t supported in this browser. Please type your question, or use Chrome.");return}
+REC=new SR();REC.lang="en-IN";REC.onstart=()=>{micOn=true;setMic()};REC.onresult=e=>{$("qi").value=e.results[0][0].transcript};REC.onerror=()=>tmsg("I couldn’t hear you. Check the microphone permission, or type instead.");REC.onend=()=>{micOn=false;setMic();if($("qi").value.trim())ask()};REC.start()}
+function teacherCard(){T=[];busy=false;micOn=false;if("speechSynthesis"in window)speechSynthesis.cancel();setTimeout(()=>renderChat(),0);
+return`<div class="teach"><div class="stage"><div class="av" id="av" data-s="idle" aria-hidden="true"><svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><g class="arm"><rect x="146" y="176" width="16" height="52" rx="8" fill="#3C8DFF" transform="rotate(-28 154 182)"/><circle cx="176" cy="170" r="10" fill="#F2C9A0"/></g><path d="M24 240C24 196 58 176 100 176s76 20 76 64z" fill="#3C8DFF"/><path d="M84 178l16 30 16-30z" fill="#fff"/><rect x="88" y="150" width="24" height="30" rx="8" fill="#E7B88C"/><g class="head"><ellipse cx="100" cy="104" rx="46" ry="54" fill="#F2C9A0"/><path d="M52 100C46 46 88 32 104 34c42 2 54 40 46 70-8-24-26-34-50-34s-42 12-48 30z" fill="#2B1B12"/><g class="eyes"><ellipse cx="82" cy="110" rx="6" ry="7" fill="#fff"/><ellipse cx="118" cy="110" rx="6" ry="7" fill="#fff"/><circle cx="83" cy="111" r="3.2" fill="#2B1B12"/><circle cx="119" cy="111" r="3.2" fill="#2B1B12"/></g><circle cx="82" cy="110" r="14" fill="none" stroke="#2B1B12" stroke-width="2.5"/><circle cx="118" cy="110" r="14" fill="none" stroke="#2B1B12" stroke-width="2.5"/><path d="M96 108h8" stroke="#2B1B12" stroke-width="2.5"/><path d="M70 92q12-8 24-2M106 90q12-6 24 2" stroke="#2B1B12" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse id="mouth" cx="100" cy="142" rx="11" ry="3.2" fill="#8A2F2F"/></g><g class="dots" fill="#3C8DFF"><circle cx="150" cy="40" r="5"/><circle cx="168" cy="32" r="5"/><circle cx="186" cy="24" r="5"/></g><g class="waves" fill="none" stroke="#FF5A4E" stroke-width="3" stroke-linecap="round"><path d="M40 90q-8 16 0 32"/><path d="M28 80q-14 26 0 52"/><path d="M160 90q8 16 0 32"/><path d="M172 80q14 26 0 52"/></g></svg></div><div class="board" id="board"></div></div><div class="th"><b style="font-size:1.15rem">Coachy, your AI robot teacher</b><label class="sm"><input type="checkbox" id="vo" checked> Read answers aloud</label></div><div class="sm" style="margin-top:6px"><label>Your name <input id="nm" value="${esc(NAME)}" placeholder="Optional" style="font:inherit;padding:2px 8px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);width:140px"></label></div><div class="sm" style="margin-top:6px"><label>Teacher’s language <select id="lg" style="font:inherit;padding:2px 6px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%">${LANGS.map(l=>`<option value="${l[1]}" ${l[1]===LANG.c?"selected":""}>${l[0]}</option>`).join("")}<option value="other" ${LANG.c==="other"?"selected":""}>Other language…</option></select></label> <input id="ol" placeholder="Type the language" value="${esc(LANG.c==="other"?LANG.n:"")}" style="display:${LANG.c==="other"?"inline-block":"none"};font:inherit;padding:2px 8px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);width:160px"></div><div id="chat" class="chat" aria-live="polite"></div><div class="tb"><button class="btn g" data-tx>Explain this class</button><button class="back" style="margin:0" data-stop>Stop audio</button><button class="back" style="margin:0" data-rd>Read last answer again</button></div><div class="sm" style="margin:0 0 8px"><label>Voice <select id="vc" style="font:inherit;padding:2px 6px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);max-width:220px"></select></label> <label>Speed <select id="sp" style="font:inherit;padding:2px 6px;border:1px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)"><option value=".75">Slow</option><option value=".95" selected>Normal</option><option value="1.15">Fast</option></select></label></div><div class="ans"><input id="qi" placeholder="Ask your teacher anything about this topic" aria-label="Ask your teacher a question" autocomplete="off"><button class="btn" id="mic" data-mic>Speak</button><button class="btn g" data-ask>Ask</button></div><div id="tmsg" class="sm" role="status"></div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.tx!==undefined){T.push({role:"user",content:"Please teach me today’s class from the beginning."});renderChat();reply()}
+else if(d.ask!==undefined)ask();else if(d.mic!==undefined)mic();
+else if((d.stop!==undefined||d.grade||d.go||d.se!==undefined)&&"speechSynthesis"in window)speechSynthesis.cancel()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="qi")ask()});
+document.addEventListener("input",e=>{if(e.target.id==="nm"){NAME=e.target.value.trim();try{localStorage.setItem("coachme_name",NAME)}catch(x){}}});
+const LANGS=[["English (India)","en-IN"],["English (US)","en-US"],["English (UK)","en-GB"],["Hindi – हिन्दी","hi-IN"],["Bengali – বাংলা","bn-IN"],["Telugu – తెలుగు","te-IN"],["Marathi – मराठी","mr-IN"],["Tamil – தமிழ்","ta-IN"],["Urdu – اردو","ur-IN"],["Gujarati – ગુજરાતી","gu-IN"],["Kannada – ಕನ್ನಡ","kn-IN"],["Malayalam – മലയാളം","ml-IN"],["Odia – ଓଡ଼ିଆ","or-IN"],["Punjabi – ਪੰਜਾਬੀ","pa-IN"],["Assamese – অসমীয়া","as-IN"],["Nepali – नेपाली","ne-NP"],["Arabic – العربية","ar-SA"],["Persian – فارسی","fa-IR"],["Hebrew – עברית","he-IL"],["Turkish","tr-TR"],["Spanish – Español","es-ES"],["French – Français","fr-FR"],["German – Deutsch","de-DE"],["Italian","it-IT"],["Portuguese – Português","pt-BR"],["Dutch","nl-NL"],["Russian – Русский","ru-RU"],["Ukrainian – Українська","uk-UA"],["Polish","pl-PL"],["Greek – Ελληνικά","el-GR"],["Chinese – 中文","zh-CN"],["Japanese – 日本語","ja-JP"],["Korean – 한국어","ko-KR"],["Thai – ไทย","th-TH"],["Vietnamese – Tiếng Việt","vi-VN"],["Indonesian","id-ID"],["Malay","ms-MY"],["Filipino","fil-PH"],["Sinhala – සිංහල","si-LK"],["Swahili","sw-KE"],["Afrikaans","af-ZA"]];
+let LANG={n:"English (India)",c:"en-IN"};
+try{const c=localStorage.getItem("coachme_lang"),l=LANGS.find(x=>x[1]===c);if(l)LANG={n:l[0],c:l[1]}}catch(e){}
+const langName=()=>LANG.c==="other"?(LANG.n||"English"):LANG.n;
+function langRule(){return`Always reply in ${langName()} (in its usual script), even if the student mixes languages, and keep the wording simple.`}
+function say(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const code=LANG.c==="other"?"":LANG.c,pl=code.split("-")[0],vs=speechSynthesis.getVoices();let v=null;
+if(pl){v=vs.find(x=>x.lang.replace("_","-").toLowerCase()===code.toLowerCase())||vs.find(x=>x.lang.toLowerCase().startsWith(pl))||null;if(!v&&vs.length){tmsg("No "+langName()+" voice is installed on this device, so I can only show the text. You can add a voice in your device’s speech settings.");return}}
+const txt=(!pl||pl==="en")?spk(t):t.replace(/[*#`_>]/g,"");
+(txt.match(/[^.!?\n\u0964\u06d4\u061f\u3002\uff01\uff1f]+[.!?\u0964\u06d4\u061f\u3002\uff01\uff1f]*/g)||[]).forEach(p=>{if(!p.trim())return;const u=new SpeechSynthesisUtterance(p.trim());if(v){u.voice=v;u.lang=v.lang}else if(code)u.lang=code;u.rate=.95;speechSynthesis.speak(u)})}
+function startSR(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){tmsg("Voice input isn’t supported in this browser. Please type your question, or use Chrome.");return}
+REC=new SR();REC.lang=LANG.c==="other"?"":LANG.c;REC.onstart=()=>{micOn=true;setMic()};REC.onresult=e=>{$("qi").value=e.results[0][0].transcript};REC.onerror=()=>tmsg("I couldn’t hear you. Check the microphone permission, or type instead.");REC.onend=()=>{micOn=false;setMic();if($("qi").value.trim())ask()};REC.start()}
+function mic(){if("speechSynthesis"in window)speechSynthesis.cancel();
+if(micOn){DICT?DICT.stop():REC&&REC.stop();return}
+if(DICT){pre="";DICT.start(LANG.c==="other"?undefined:{language:LANG.c}).catch(e=>{const c=e&&e.code;if(c==="unavailable")startSR();else tmsg(c==="not_granted"?"Microphone permission was declined. You can type your question instead.":"Could not start the microphone. You can type instead.")});return}
+startSR()}
+document.addEventListener("change",e=>{if(e.target.id!=="lg")return;const v=e.target.value,o=$("ol");if(v==="other"){LANG={n:o.value.trim(),c:"other"};o.style.display="inline-block";o.focus()}else{const l=LANGS.find(x=>x[1]===v);LANG={n:l[0],c:l[1]};o.style.display="none"}try{localStorage.setItem("coachme_lang",LANG.c)}catch(x){}tmsg(v==="other"?"":"Teacher’s language: "+langName()+". Ask your next question.")});
+document.addEventListener("input",e=>{if(e.target.id==="ol")LANG.n=e.target.value.trim()});
+const FB={as:"bn",ne:"hi"};let vcLang=null;
+function voicesFor(){if(!("speechSynthesis"in window))return[];const code=LANG.c==="other"?"":LANG.c,pl=code.split("-")[0],vs=speechSynthesis.getVoices();return pl?vs.filter(x=>{const l=x.lang.toLowerCase().replace("_","-");return l.startsWith(pl)||(FB[pl]&&l.startsWith(FB[pl]))}):vs}
+function fillVoices(){const s=$("vc");if(!s)return;const cur=s.value,vs=voicesFor();s.textContent="";s.add(new Option("Auto (best match)",""));vs.forEach(v=>s.add(new Option(v.name+" ("+v.lang+")",v.voiceURI)));try{s.value=cur}catch(e){}vcLang=LANG.c+"|"+vs.length}
+function ensureVoices(){if($("vc")&&vcLang!==LANG.c+"|"+voicesFor().length)fillVoices()}
+if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{vcLang=null;ensureVoices()};
+const _rc=renderChat;renderChat=function(l){_rc(l);ensureVoices()};
+function pickVoice(){const code=LANG.c==="other"?"":LANG.c,pl=code.split("-")[0],vs=speechSynthesis.getVoices(),sel=$("vc")&&$("vc").value;
+if(sel){const v=vs.find(x=>x.voiceURI===sel);if(v)return{v}}
+if(!pl)return{v:null};
+const sc=x=>{const l=x.lang.toLowerCase().replace("_","-");return(l===code.toLowerCase()?4:l.startsWith(pl)?2:0)+(/google|natural|online|neural/i.test(x.name)?1:0)};
+let c=vs.filter(x=>sc(x)>=2).sort((a,b)=>sc(b)-sc(a));if(c.length)return{v:c[0]};
+if(FB[pl]){c=vs.filter(x=>x.lang.toLowerCase().startsWith(FB[pl]));if(c.length)return{v:c[0],fb:1}}
+return{v:null,none:vs.length>0}}
+function say(t){if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const code=LANG.c==="other"?"":LANG.c,pl=code.split("-")[0],{v,fb,none}=pickVoice();
+if(none){tmsg("No "+langName()+" voice was found on this device, so I can only show the text. Chrome on a computer or Android phone usually has more voices, or add one in your device’s speech settings.");return}
+if(fb)tmsg("No "+langName()+" voice was found. Using a close language voice, so some words may sound off.");
+const txt=(!pl||pl==="en")?spk(t):t.replace(/[*#`_>]/g,""),rate=parseFloat(($("sp")||{}).value)||.95;
+(txt.match(/[^.!?\n\u0964\u06d4\u061f\u3002\uff01\uff1f]+[.!?\u0964\u06d4\u061f\u3002\uff01\uff1f]*/g)||[]).forEach(p=>{if(!p.trim())return;const u=new SpeechSynthesisUtterance(p.trim());if(v){u.voice=v;u.lang=v.lang}else if(code)u.lang=code;u.rate=rate;speechSynthesis.speak(u)})}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.rd!==undefined){const m=[...T].reverse().find(x=>x.role==="assistant");if(m)say(m.content);else tmsg("Nothing to read yet. Press Explain this class first.")}});
+document.addEventListener("change",e=>{if(e.target.id==="lg")setTimeout(fillVoices,0)});
+let spTok=0,speaking=false;
+const setAv=s=>{const a=$("av");if(a)a.dataset.s=s};
+const SPL=t=>t.replace(/[*#`_>]/g,"").split(/(?<=[.!?\u0964\u06d4\u061f])\s+|(?<=[\u3002\uff01\uff1f])|\n+/).map(x=>x.trim()).filter(Boolean);
+function boardShow(t,all){const b=$("board");if(!b)return[];b.textContent="";const h=document.createElement("h4");h.textContent=G[P.g-1][P.i][0]+", class "+(P.s+1);b.appendChild(h);const ss=SPL(t).map(x=>{const s=document.createElement("span");s.textContent=x+" ";if(all)s.className="on";b.appendChild(s);return s});b.scrollTop=0;return ss}
+function initBoard(){const b=$("board");if(!b)return;const h=document.createElement("h4"),s=document.createElement("span");h.textContent=G[P.g-1][P.i][0]+", class "+(P.s+1);s.className="on";s.textContent="Press “Explain this class” and I will teach it here on the board, step by step. You can also ask me a question.";b.append(h,s)}
+if("speechSynthesis"in window){const _cn=speechSynthesis.cancel.bind(speechSynthesis);speechSynthesis.cancel=function(){speaking=false;setAv(micOn?"listening":"idle");return _cn()}}
+function say(t){const sp=SPL(t),tok=++spTok,ss=boardShow(t,false),done=()=>ss.forEach(s=>s.className="on");
+if(!("speechSynthesis"in window)){done();return}
+speechSynthesis.cancel();const code=LANG.c==="other"?"":LANG.c,pl=code.split("-")[0],{v,fb,none}=pickVoice();
+if(none){tmsg("No "+langName()+" voice was found on this device, so I can only show the text. Chrome on a computer or Android phone usually has more voices, or add one in your device’s speech settings.");done();return}
+if(fb)tmsg("No "+langName()+" voice was found. Using a close language voice, so some words may sound off.");
+const en=!pl||pl==="en",rate=parseFloat(($("sp")||{}).value)||.95;
+sp.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(en?spk(p):p);if(v){u.voice=v;u.lang=v.lang}else if(code)u.lang=code;u.rate=rate;u.pitch=1.2;
+u.onstart=()=>{if(tok!==spTok)return;speaking=true;setAv("talking");ss.forEach((s,j)=>{if(j<=i)s.className="on"+(j===i?" cur":"")});const b=$("board");if(b&&ss[i])b.scrollTop=Math.max(0,ss[i].offsetTop-b.offsetTop-60)};
+u.onend=u.onerror=()=>{if(tok!==spTok)return;if(i===sp.length-1){speaking=false;done();setAv(micOn?"listening":"idle")}};
+speechSynthesis.speak(u)})}
+const _sm=setMic;setMic=function(){_sm();if(micOn)setAv("listening");else if(!speaking&&!busy)setAv("idle")};
+const _rc2=renderChat;renderChat=function(l){_rc2(l);if(l!==undefined)setAv("thinking");else if(!speaking)setAv(micOn?"listening":"idle");const b=$("board");if(b&&!b.firstChild)initBoard()};
+const ROBOT=`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><g class="bot"><g class="arm"><rect x="142" y="174" width="14" height="42" rx="7" fill="#8FB8FF" transform="rotate(-25 149 182)"/><circle cx="170" cy="172" r="9" fill="#FFC933"/></g><rect x="22" y="178" width="14" height="42" rx="7" fill="#8FB8FF" transform="rotate(12 29 182)"/><circle cx="26" cy="224" r="9" fill="#FFC933"/><rect x="58" y="162" width="84" height="68" rx="18" fill="#3C8DFF"/><rect x="78" y="176" width="44" height="30" rx="8" fill="#fff"/><circle class="chest" cx="100" cy="191" r="8" fill="#FF5A4E"/><rect x="92" y="150" width="16" height="16" fill="#9AA7B5"/><g class="head"><line x1="100" y1="58" x2="100" y2="36" stroke="#12263A" stroke-width="4"/><circle class="bulb" cx="100" cy="30" r="9" fill="#FF5A4E"/><rect x="32" y="90" width="12" height="30" rx="6" fill="#FFC933"/><rect x="156" y="90" width="12" height="30" rx="6" fill="#FFC933"/><rect x="44" y="56" width="112" height="94" rx="30" fill="#EAF2FF" stroke="#12263A" stroke-width="3"/><rect x="56" y="70" width="88" height="62" rx="20" fill="#12263A"/><g class="eyes"><ellipse cx="82" cy="97" rx="9" ry="11" fill="#5EF2C0"/><ellipse cx="118" cy="97" rx="9" ry="11" fill="#5EF2C0"/></g><circle cx="68" cy="112" r="5" fill="#FF8FA3" opacity=".7"/><circle cx="132" cy="112" r="5" fill="#FF8FA3" opacity=".7"/><g><rect class="mb" x="76" y="114" width="7" height="7" rx="3" fill="#5EF2C0"/><rect class="mb" x="86" y="117" width="7" height="7" rx="3" fill="#5EF2C0"/><rect class="mb" x="96" y="119" width="7" height="7" rx="3" fill="#5EF2C0"/><rect class="mb" x="106" y="117" width="7" height="7" rx="3" fill="#5EF2C0"/><rect class="mb" x="116" y="114" width="7" height="7" rx="3" fill="#5EF2C0"/></g></g></g><g class="dots" fill="#3C8DFF"><circle cx="150" cy="40" r="5"/><circle cx="168" cy="32" r="5"/><circle cx="186" cy="24" r="5"/></g><g class="waves" fill="none" stroke="#FF5A4E" stroke-width="3" stroke-linecap="round"><path d="M22 90q-8 16 0 32"/><path d="M10 80q-14 26 0 52"/><path d="M178 90q8 16 0 32"/><path d="M190 80q14 26 0 52"/></g></svg>`;
+const FUN=["Beep boop! Ready to learn?","I run on maths and good vibes!","Processing… 100% fun loaded!","Ask me anything. My circuits love questions!","Why is 6 afraid of 7? Because 7 8 9!"];
+let cT=0;
+function bub(m){const e=$("bub");if(e){e.textContent=m||"";e.style.display=m?"block":"none"}}
+function cheer(m,bad){if(speaking)return;setAv(bad?"oops":"happy");bub(m);clearTimeout(cT);cT=setTimeout(()=>{bub("");if(!speaking&&!busy)setAv(micOn?"listening":"idle")},2200)}
+function robot(){const a=$("av");if(a&&!a.dataset.r){a.dataset.r=1;a.innerHTML=ROBOT+`<div class="bub" id="bub"></div>`}}
+const _rc3=renderChat;renderChat=function(l){robot();_rc3(l)};
+const _chk=chk;chk=function(n){_chk(n);const q=P&&P.qs[n];if(q&&q.res===true)cheer("Beep boop! Correct!");else if(q&&q.res===false)cheer("Oops! Try again, you can do it!",1)};
+document.addEventListener("click",e=>{if(e.target.closest("#av")&&!busy&&!speaking)cheer(pick(FUN))});
+const ROBOT2=`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5E0F2"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8CFF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16233A"/><stop offset="1" stop-color="#0A1120"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse class="sh" cx="100" cy="234" rx="38" ry="5" fill="#000" opacity=".3"/><g class="bot"><g class="arm"><rect x="140" y="172" width="12" height="40" rx="6" fill="#E6EEFA" transform="rotate(-25 146 180)"/><circle cx="168" cy="170" r="7" fill="#fff"/></g><rect x="48" y="174" width="12" height="40" rx="6" fill="#E6EEFA" transform="rotate(10 54 180)"/><rect x="62" y="164" width="76" height="62" rx="28" fill="url(#gb)"/><rect class="chest" x="86" y="190" width="28" height="6" rx="3" fill="#5CE1FF" filter="url(#gl)"/><rect x="92" y="146" width="16" height="22" rx="6" fill="#8EA2C0"/><g class="head"><rect x="34" y="88" width="8" height="30" rx="4" fill="#5CE1FF" opacity=".85"/><rect x="158" y="88" width="8" height="30" rx="4" fill="#5CE1FF" opacity=".85"/><rect x="42" y="50" width="116" height="96" rx="40" fill="url(#gh)"/><path d="M62 62q38-12 76 0" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="54" y="68" width="92" height="62" rx="26" fill="url(#gv)"/><g class="eyes" filter="url(#gl)"><rect x="73" y="86" width="14" height="22" rx="7" fill="#5CE1FF"/><rect x="113" y="86" width="14" height="22" rx="7" fill="#5CE1FF"/></g><g filter="url(#gl)"><rect class="mb" x="80" y="115" width="4" height="6" rx="2" fill="#5CE1FF"/><rect class="mb" x="89" y="117" width="4" height="6" rx="2" fill="#5CE1FF"/><rect class="mb" x="98" y="118" width="4" height="6" rx="2" fill="#5CE1FF"/><rect class="mb" x="107" y="117" width="4" height="6" rx="2" fill="#5CE1FF"/><rect class="mb" x="116" y="115" width="4" height="6" rx="2" fill="#5CE1FF"/></g><circle class="bulb" cx="100" cy="138" r="3" fill="#5CE1FF"/></g></g><g class="dots" fill="#5CE1FF"><circle cx="150" cy="40" r="4"/><circle cx="166" cy="32" r="4"/><circle cx="182" cy="24" r="4"/></g><g class="waves" fill="none" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round"><path d="M22 90q-8 16 0 32"/><path d="M10 80q-14 26 0 52"/><path d="M178 90q8 16 0 32"/><path d="M190 80q14 26 0 52"/></g></svg>`;
+function robot(){const a=$("av");if(a&&!a.dataset.r){a.dataset.r=1;a.innerHTML=ROBOT2+`<div class="bub" id="bub"></div>`}}
+const BANK={
+ai_wai:[['Which of these is an example of AI?','A phone that recognises your face to unlock','A calculator adding two numbers','A light switch','A paper book','AI learns from data to do tasks that usually need human intelligence, like recognising faces.'],['AI stands for…','Artificial Intelligence','Automatic Internet','Advanced Input','Applied Instruction','AI means Artificial Intelligence: machines doing smart tasks.'],['What does an AI system need most to learn?','Data','Paint','Furniture','Wallpaper','AI learns patterns from lots of data.'],['Which is NOT AI?','A torch with a simple on/off button','A voice assistant','A spam filter','A map app suggesting routes','A button follows one fixed rule and learns nothing.'],['AI is best described as…','Computers that learn from examples','Computers that feel emotions','Humans hiding inside machines','Magic','AI finds patterns in examples. It does not feel or use magic.']],
+ai_dat:[['Which is an example of data?','A list of students’ marks','A chair','Sunlight','A rumour with no record','Data is recorded facts, like marks, photos or numbers.'],['Why does AI need lots of data?','To learn patterns from many examples','To make the computer heavier','To use more electricity','To look busy','Varied examples help it learn patterns that work in new situations.'],['A photo is what kind of data?','Image data','Sound data','Text data','Temperature data','Photos are image data. Voice is audio and messages are text.'],['Data with wrong or missing values is…','Poor quality data','Perfect data','Secret data','Fast data','Bad data leads to bad AI decisions: garbage in, garbage out.'],['A table of names and marks is…','Structured data','Unstructured data','A picture','A sound','Rows and columns make data structured.']],
+ai_pat:[['What comes next: 2, 4, 6, 8, ?','10','9','12','7','The pattern adds 2 each time, so 8 + 2 = 10.'],['Spotting repeated things in data is called…','Pattern recognition','Painting','Cooking','Typing','AI finds patterns, like which emails are spam.'],['Sorted from smallest to largest, which comes first?','Ant','Elephant','Dog','Car','Smallest first: ant, dog, car, elephant.'],['Red, blue, red, blue, red, ?','Blue','Red','Green','Yellow','Colours alternate, so after red comes blue.'],['Why is pattern finding useful for AI?','It helps predict new things','It makes screens brighter','It deletes data','It cools the computer','Patterns from the past help AI predict what is likely next.']],
+ai_mlr:[['Machine learning means a computer…','Learns from examples instead of fixed rules','Is told every rule by hand','Never uses data','Copies a book','ML learns patterns from examples.'],['Training data is used to…','Teach the model','Switch off the model','Print results','Cool the computer','The model learns from training data.'],['After training, we check the model with…','New test data it has not seen','The same training data','No data','Random noise','Testing on unseen data shows if it really learned.'],['A model that memorises training data but fails on new data is…','Overfitted','Perfect','Encrypted','Fast','Overfitting means it learned the examples, not the pattern.'],['Which is a machine learning example?','Recommending videos you may like','A fixed multiplication table','A paper clock','A light bulb','Recommenders learn from what people watch.']],
+ai_lrn:[['Learning with labelled examples (cat, dog) is…','Supervised learning','Unsupervised learning','Reinforcement learning','No learning','Labels act like a teacher: that is supervised learning.'],['Grouping similar customers without labels is…','Unsupervised learning','Supervised learning','Copying','Typing','No labels are given, so the model finds groups itself.'],['Learning by rewards and penalties is…','Reinforcement learning','Supervised learning','Unsupervised learning','Memorising','Like training a pet: good actions get rewards.'],['A game AI that improves by winning and losing uses…','Reinforcement learning','Labelled photos only','Clustering only','No data','It learns which moves earn rewards.'],['Predicting house prices from past sales is usually…','Supervised learning','Unsupervised learning','Reinforcement learning','Random guessing','Past prices are the labels.']],
+ai_nnt:[['Neural networks are inspired by…','The human brain','The sun','A car engine','A library','Artificial neurons are loosely modelled on brain cells.'],['A neural network is made of…','Layers of connected neurons','One big switch','Only wires','Only screens','Input, hidden and output layers connect neurons.'],['The layer that receives the data is the…','Input layer','Output layer','Hidden layer','Power layer','Data enters at the input layer.'],['Deep learning uses…','Many hidden layers','Only one number','No layers','Paper','Deep means many layers.'],['Weights in a network show…','How strong a connection is','The colour of data','The size of the screen','The date','Training adjusts weights to improve answers.']],
+ai_cvs:[['Computer vision lets computers…','Understand images and video','Smell food','Taste food','Feel heat','It works on pictures and video.'],['A pixel is…','A tiny dot of an image','A computer virus','A keyboard key','A sound','Images are grids of pixels with colour values.'],['Face unlock is an example of…','Computer vision','Weather forecasting','Typing','Printing','The phone compares the face image to yours.'],['Self-driving cars use cameras to…','Detect roads, signs and people','Play music','Cook','Print','Vision helps the car see its surroundings.'],['To teach AI to spot cats, we show it…','Many labelled cat photos','One blank page','Only dog sounds','Nothing','Labelled examples teach what a cat looks like.']],
+ai_nlp:[['NLP stands for…','Natural Language Processing','New Light Power','Net Link Protocol','Number Line Plot','It helps computers work with human language.'],['A chatbot is an example of…','Language AI','Computer vision only','A calculator','A battery','Chatbots read and write language.'],['Voice assistants first turn speech into…','Text','Pictures','Heat','Maps','Speech recognition converts sound to text, then the AI understands it.'],['Translating English to Hindi with an app uses…','NLP','A ruler','A thermometer','A compass','Translation is a language task for AI.'],['Why can chatbots sometimes be wrong?','They predict likely words and can make mistakes','They always check every fact','They are humans','They never learn','Always double-check important answers.']],
+ai_alg:[['An algorithm is…','Step-by-step instructions to solve a problem','A type of animal','A screen','A plug','Like a recipe: clear steps in order.'],['In a flowchart, a diamond shape shows…','A decision (yes or no)','The start','A picture','A printer','Diamonds ask a yes/no question.'],['Which step should come first to make tea?','Boil water','Drink the tea','Wash the cup after','Throw the cup','Order matters in an algorithm.'],['Repeating a step many times is called…','A loop','A bug','A virus','A pixel','Loops repeat instructions.'],['A mistake in a program is a…','Bug','Pixel','Loop','Byte','Finding and fixing bugs is called debugging.']],
+ai_eth:[['AI bias happens when…','Training data is unfair or incomplete','The computer is too fast','The screen is dim','There is no internet','If data leaves out some groups, AI can treat them unfairly.'],['Which is a good way to protect privacy?','Do not share personal details with AI tools','Share your home address','Post passwords','Share OTPs','Keep private information private.'],['Who is responsible for how AI is used?','The people who build and use it','Only the AI','Nobody','Only the internet','Humans must use AI fairly and safely.'],['Deepfakes are…','Fake videos or audio made by AI','Real news','Maths games','Weather maps','Always check a video is real before sharing.'],['A fair AI should…','Treat all people equally','Favour some groups','Hide its mistakes','Use stolen data','Fairness is a key principle of AI ethics.']],
+ai_gen:[['Generative AI can…','Create new text, images or music','Only add numbers','Only store files','Only print','It makes new content from patterns it has learned.'],['The instruction you give a chatbot is a…','Prompt','Pixel','Password','Plug','Clear prompts give better answers.'],['Which prompt is better?','Explain fractions to a Class 5 student with two examples','Fractions','Tell me','Do it','Specific prompts say who, what and how.'],['Should you copy an AI answer for homework without checking?','No, check it and learn from it','Yes, always','Yes, it is always right','Yes, teachers like it','AI can make errors, and you should do your own thinking.'],['Generative AI learns from…','Large amounts of existing content','Nothing','Only one book','Only the weather','It learns patterns from huge collections of text or images.']],
+ai_prj:[['The first step of the AI project cycle is…','Problem scoping','Evaluation','Deployment','Printing','First decide clearly which problem you will solve.'],['Collecting information for the project is…','Data acquisition','Evaluation','Scoping','Celebration','Data is gathered before the model is built.'],['Testing how well the model works is…','Evaluation','Scoping','Data collection','Painting','Check accuracy before using it.'],['Accuracy means…','How often the model is correct','How big the model is','How fast the internet is','The price','Accuracy = correct predictions ÷ total predictions.'],['A model got 8 of 10 right. Its accuracy is…','80%','8%','18%','10%','8 ÷ 10 = 0.8 = 80%.']]
+};
+const AI_IDEA={ai_wai:['AI is when computers learn from data to do tasks that usually need human thinking.','Data in, patterns learned, smart output.'],ai_dat:['Data is recorded facts: numbers, words, pictures or sounds.','Good data in, good results out.'],ai_pat:['Patterns repeat. Spotting them lets us predict what comes next.','Look for what repeats or changes by the same amount.'],ai_mlr:['Machine learning lets computers learn from examples instead of fixed rules.','Train on examples, then test on new data.'],ai_lrn:['Computers can learn with labels, without labels, or by rewards.','Supervised = labels, unsupervised = groups, reinforcement = rewards.'],ai_nnt:['Neural networks pass data through layers of connected neurons.','Input layer, hidden layers, output layer. Training adjusts the weights.'],ai_cvs:['Computer vision teaches computers to understand pictures and video.','An image is a grid of pixels, and the model learns patterns in them.'],ai_nlp:['Natural language processing lets computers read, write and talk.','Speech to text, understand, reply.'],ai_alg:['An algorithm is a clear set of steps to solve a problem.','Steps in order, with decisions and loops.'],ai_eth:['AI should be fair, safe and private.','Check the data, protect privacy and keep humans responsible.'],ai_gen:['Generative AI creates new text, images or music from patterns it learned.','Give a clear prompt, then check and improve the answer.'],ai_prj:['Every AI project follows steps: scope the problem, collect data, build, test.','Scoping, data, model, evaluation, deployment.']};
+const AI_MIS={ai_wai:'AI does not think or feel like a human. It finds patterns in data.',ai_dat:'More data is not always better. It must be correct and fair.',ai_pat:'Check the whole pattern, not just the first two items.',ai_mlr:'Always test with new data, not the data you trained on.',ai_lrn:'Labels are the clue: with labels it is supervised.',ai_nnt:'A neural network is not a real brain, just maths inspired by one.',ai_cvs:'Computers see numbers (pixels), not pictures the way we do.',ai_nlp:'Chatbots predict words. They can sound sure and still be wrong.',ai_alg:'Order matters. Swapping two steps can break an algorithm.',ai_eth:'AI is only as fair as the data and people behind it.',ai_gen:'Never trust generated facts without checking a reliable source.',ai_prj:'Do not skip problem scoping. A clear problem makes every other step easier.'};
+const RL={ai_wai:'Face unlock, voice assistants, video recommendations and spam filters all use AI.',ai_dat:'Weather apps use years of temperature data, and maps use traffic data.',ai_pat:'Spam filters spot patterns in junk emails, and music apps spot patterns in what you like.',ai_mlr:'Online shops recommend things based on what other people bought.',ai_lrn:'Photo apps sorting faces (supervised), shops grouping customers (unsupervised) and game bots (reinforcement).',ai_nnt:'Translation apps, photo tagging and voice assistants use neural networks.',ai_cvs:'Phone cameras, medical scans and self-driving cars use computer vision.',ai_nlp:'Chatbots, translators and voice assistants all use language AI.',ai_alg:'A recipe, a game’s rules or directions to a friend’s house are all algorithms.',ai_eth:'Fair AI matters for loans, jobs and exams, because decisions affect real people.',ai_gen:'Students use generative AI to brainstorm, and designers use it to draft pictures.',ai_prj:'A team building a crop-disease detector follows these steps from the very start.'};
+Object.assign(IDEA,AI_IDEA);Object.assign(MIS,AI_MIS);
+Object.keys(BANK).forEach(k=>{EX[k]=()=>{const it=pick(BANK[k]);return{q:it[0]+' Options: '+sh(it.slice(1,5)).join(', '),s:['Read the question and every option.','Remove the options that do not fit.',it[5],'Answer: '+it[1]]}}});
+const AIG=[[['What is a robot?','ai_wai'],['Spot the pattern','ai_pat']],[['Smart machines around us','ai_wai'],['Patterns and sorting','ai_pat'],['Giving clear steps','ai_alg']],[['Machines that learn','ai_wai'],['Data is everywhere','ai_dat'],['Steps and instructions','ai_alg']],[['Data and facts','ai_dat'],['Finding patterns','ai_pat'],['Algorithms','ai_alg'],['Safe use of technology','ai_eth']],[['Introduction to AI','ai_wai'],['How machines learn','ai_mlr'],['Algorithms and flowcharts','ai_alg'],['Using AI responsibly','ai_eth']],[['Introduction to AI','ai_wai'],['Data and patterns','ai_dat'],['Machine learning basics','ai_mlr'],['Algorithms','ai_alg'],['AI ethics','ai_eth']],[['The AI project cycle','ai_prj'],['Data for AI','ai_dat'],['Types of learning','ai_lrn'],['Computer vision','ai_cvs'],['AI ethics','ai_eth']],[['Machine learning','ai_mlr'],['Types of learning','ai_lrn'],['Computer vision','ai_cvs'],['Language AI','ai_nlp'],['Generative AI','ai_gen']],[['AI project cycle','ai_prj'],['Neural networks','ai_nnt'],['Computer vision','ai_cvs'],['Natural language processing','ai_nlp'],['AI ethics and bias','ai_eth']],[['AI project cycle','ai_prj'],['Machine learning','ai_mlr'],['Neural networks','ai_nnt'],['Language AI','ai_nlp'],['Generative AI','ai_gen'],['AI ethics and bias','ai_eth']],[['Types of learning','ai_lrn'],['Neural networks','ai_nnt'],['Computer vision','ai_cvs'],['Natural language processing','ai_nlp'],['Generative AI','ai_gen'],['AI project cycle','ai_prj']],[['Machine learning in depth','ai_mlr'],['Deep learning','ai_nnt'],['Generative AI','ai_gen'],['Language AI','ai_nlp'],['Ethics and bias','ai_eth'],['AI project cycle','ai_prj']]];
+let SUBJ='m',AIB=[];const MG=G.slice();
+S.sub=S.sub||{};S.sub.m=S.sub.m||S.stars;S.sub.a=S.sub.a||{};
+if(S.subj==='a'){SUBJ='a';G.splice(0,G.length,...AIG);SN[2]='Real-world uses'}
+S.stars=S.sub[SUBJ];
+function aiQ(key){if(AIB.k!==key||!AIB.length){AIB=sh([0,1,2,3,4]);AIB.k=key}const it=BANK[key][AIB.pop()];return{q:it[0],o:sh(it.slice(1,5)),a:it[1],s:['Read every option, then remove the ones that do not fit.',it[5],'Answer: '+it[1]]}}
+const _mk=mkQ;mkQ=function(key,g,kind,rule){return SUBJ==='a'&&BANK[key]?aiQ(key):_mk(key,g,kind,rule)};
+const _wq=wq;wq=function(n){const q=P.qs[n];if(!q.o)return _wq(n);
+return`<div class="wq" id="w${n}"><b>Question ${n+1}</b><p class="wt">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="opt ${q.res===true&&o===q.a?'ok':q.pk===i&&q.res===false?'no':''}" data-pk="${n}:${i}" ${q.res===true?'disabled':''}>${esc(o)}</button>`).join('')}</div><div class="msg">${q.res===true?'<span class="okt">Correct.</span>':q.res===false?'<span class="bad">Not yet. Try another option, or open the solution.</span>':''}</div><div class="ans"><button class="back" style="margin:0" data-sol="${n}">${q.show?'Hide solution':'Solution'}</button></div>${q.show?`<div class="ex"><b>Solution</b><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}</div>`};
+function setSubj(k){S.sub[SUBJ]=S.stars;SUBJ=k;G.splice(0,G.length,...(k==='a'?AIG:MG));S.stars=S.sub[k];S.subj=k;SN[2]=k==='a'?'Real-world uses':'Word problems';save();home()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.subj)setSubj(d.subj);
+else if(d.pk!==undefined&&P){const[n,i]=d.pk.split(':').map(Number),q=P.qs[n];q.pk=i;q.res=q.o[i]===q.a;paint(n)}});
+const _home=home;home=function(){_home();const a=$('app');a.insertAdjacentHTML('afterbegin',`<div class="subj"><button class="sb ${SUBJ==='m'?'on':''}" data-subj="m">Maths</button><button class="sb ${SUBJ==='a'?'on':''}" data-subj="a">Artificial Intelligence</button></div>`);
+if(SUBJ==='a'){const h=a.querySelector('.hero h1'),p=a.querySelector('.hero p');if(h)h.textContent='Learn AI, one class at a time.';if(p)p.textContent='Understand how artificial intelligence works, from data and patterns to chatbots and ethics. Each chapter has classes that explain the idea, give solved examples and let you practise, with a robot teacher to ask anything.'}
+const f=document.querySelector('footer');if(f)f.textContent=SUBJ==='a'?'AI chapters are inspired by topics in the CBSE Artificial Intelligence curriculum, made simple for each grade. Questions and explanations are original to CoachMe.':'Chapter lineup follows the NCERT mathematics textbooks, Grades 1 to 12. Questions are original practice problems made for CoachMe, not text from the books.'};
+const _gr=grade;grade=function(g){_gr(g);if(SUBJ==='a'){const p=$('app').querySelector('p');if(p)p.textContent=G[g-1].length+' chapters, 5 classes each: learn the idea, see examples and real-life uses, then practise. Take them in order or jump to any class.'}};
+const _ls=lesson;lesson=function(g,i,s){_ls(g,i,s);if(SUBJ!=='a')return;const key=G[g-1][i][1],LS=document.querySelector('.lesson');if(!LS)return;
+if(s===2){const hs=[...LS.querySelectorAll('h3')],h1=hs.find(h=>h.textContent==='Turning a story into maths'),h2=hs.find(h=>h.textContent==='Two solved word problems');
+if(h1){h1.textContent='Where you see this in real life';if(h1.nextElementSibling)h1.nextElementSibling.outerHTML='<p>'+RL[key]+'</p>'}
+if(h2){h2.textContent='Two more solved questions';let n=h2.nextElementSibling;while(n&&n.classList.contains('ex')){const m=n.nextElementSibling;n.remove();n=m}h2.insertAdjacentHTML('afterend',exs2(key,2))}}
+LS.querySelectorAll('p').forEach(p=>{if(p.textContent.startsWith('Work each question'))p.textContent='Read each question and tap the best answer. Open the solution any time to see why.'})};
+home();
+</script>
+</body>
+</html>
